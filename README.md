@@ -4,7 +4,7 @@
 
 Books for the one-person advantage.
 
-A calm, editorial web storefront and reader collection built with React 19, TypeScript, Tailwind CSS v4, and Vite.
+An independent digital publishing house for professionals and solopreneurs. Practical systems for attention, independence, and calm ambition, published one book at a time. Built with React 19, TypeScript, Tailwind CSS v4, and Vite.
 
 ## Screens & Routes
 
@@ -34,6 +34,8 @@ npm run lint    # Run TypeScript type check (tsc --noEmit)
 docs/
 ├── design/
 │   ├── ORVIA_PRESS_Design_Book.pdf
+│   ├── readme/
+│   │   └── orvia-homepage.jpg
 │   └── screens/
 │       ├── 01-homepage.png
 │       ├── 02-book-page.png
@@ -48,5 +50,6 @@ docs/
     ├── 03-checkout-report.md
     ├── 04-personal-library-report.md
     ├── 05-about-report.md
-    └── 06-review-report.md
+    ├── 06-review-report.md
+    └── 07-readme-report.md
 ```
