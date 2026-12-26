@@ -261,7 +261,7 @@ export const AboutPage: React.FC = () => {
                         : 'border-t border-[#0A1F44]/12 pt-9 md:border-t-0 md:border-l md:pt-0 md:pl-9 lg:pl-12'
                   }`}
                 >
-                  <span className="font-serif text-[52px] font-medium leading-none tabular-nums text-[#D99A26] sm:text-[58px]">
+                  <span className="font-serif text-[52px] font-medium leading-none tabular-nums text-[#8F600B] sm:text-[58px]">
                     {item.number}
                   </span>
 

@@ -37,7 +37,7 @@ export const BookPreviewStage: React.FC<BookPreviewStageProps> = ({ mode }) => {
           {/* Left page: Chapter 01 opener */}
           <div className="flex flex-col justify-between p-[11%] text-[#0A1F44]">
             <div>
-              <span className="font-sans text-[6.5px] sm:text-[7.5px] font-medium uppercase tracking-[0.24em] text-[#D99A26]">
+              <span className="font-sans text-[6.5px] sm:text-[7.5px] font-medium uppercase tracking-[0.24em] text-[#8F600B]">
                 CHAPTER 01
               </span>
               <h3 className="mt-1.5 font-serif text-[20px] sm:text-[25px] font-medium leading-[1.02] text-[#0A1F44]">
@@ -69,7 +69,7 @@ export const BookPreviewStage: React.FC<BookPreviewStageProps> = ({ mode }) => {
                 ].map((row) => (
                   <div key={row.num} className="border-b border-[#0A1F44]/10 pb-2">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-serif text-[8px] text-[#D99A26] tabular-nums">
+                      <span className="font-serif text-[8px] text-[#8F600B] tabular-nums">
                         {row.num}
                       </span>
                       <span className="font-sans text-[7px] sm:text-[7.5px] font-medium text-[#0A1F44]">

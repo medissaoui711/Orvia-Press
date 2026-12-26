@@ -264,7 +264,7 @@ export const BookPage: React.FC<BookPageProps> = ({ onBackHome, onOpenCatalog, o
               {leftChapters.map((chapter, idx) => (
                 <Reveal key={chapter.number} delayMs={idx * 60}>
                   <div className="flex items-start gap-5 border-b border-[#0A1F44]/10 py-7">
-                    <span className="shrink-0 font-serif text-[26px] font-normal leading-none tabular-nums text-[#D99A26]">
+                    <span className="shrink-0 font-serif text-[26px] font-normal leading-none tabular-nums text-[#8F600B]">
                       {chapter.number}
                     </span>
                     <div className="flex-1 min-w-0">
@@ -289,7 +289,7 @@ export const BookPage: React.FC<BookPageProps> = ({ onBackHome, onOpenCatalog, o
               {rightChapters.map((chapter, idx) => (
                 <Reveal key={chapter.number} delayMs={(idx + 3) * 60}>
                   <div className="flex items-start gap-5 border-b border-[#0A1F44]/10 py-7">
-                    <span className="shrink-0 font-serif text-[26px] font-normal leading-none tabular-nums text-[#D99A26]">
+                    <span className="shrink-0 font-serif text-[26px] font-normal leading-none tabular-nums text-[#8F600B]">
                       {chapter.number}
                     </span>
                     <div className="flex-1 min-w-0">

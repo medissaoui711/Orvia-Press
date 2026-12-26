@@ -39,7 +39,7 @@ export const PrinciplesSection: React.FC = () => {
                 <PrincipleIcon type={item.icon} />
               </div>
 
-              <span className="font-serif text-[26px] font-normal tabular-nums leading-none text-[#D99A26]">
+              <span className="font-serif text-[26px] font-normal tabular-nums leading-none text-[#8F600B]">
                 {item.number}
               </span>
 

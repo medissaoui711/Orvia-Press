@@ -77,7 +77,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             <div className="mt-10 grid max-w-[440px] grid-cols-3 gap-4 border-t border-[#0A1F44]/12 pt-5 sm:gap-5 lg:mt-12">
               {HERO_MINI_PRINCIPLES.map((item) => (
                 <div key={item.number} className="flex flex-col gap-1.5">
-                  <span className="font-serif text-[13px] font-medium tabular-nums text-[#D99A26]">
+                  <span className="font-serif text-[13px] font-medium tabular-nums text-[#8F600B]">
                     {item.number}
                   </span>
                   <span className="whitespace-pre-line font-sans text-[11px] leading-[1.4] text-[#0A1F44]/70">
@@ -126,7 +126,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 <span aria-hidden="true" className="text-[#0A1F44]/30">
                   —
                 </span>
-                <span className="font-medium text-[#D99A26]">{FEATURED_RELEASE.price}</span>
+                <span className="font-medium text-[#8F600B]">{FEATURED_RELEASE.price}</span>
               </div>
               <a
                 href={FEATURED_RELEASE.href}

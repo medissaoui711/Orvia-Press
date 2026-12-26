@@ -12,13 +12,15 @@ import {
 } from 'lucide-react';
 import {
   BOOKS_BY_ID,
-  CONTINUE_READING_DEMO,
   DEEP_FOCUS_OS,
+  type BookId,
+} from '../data/books';
+import {
+  CONTINUE_READING_DEMO,
   DEMO_ACCOUNT_PROFILE,
   OWNED_LIBRARY_ENTRIES,
-  type BookId,
   type OwnedLibraryEntry,
-} from '../data/books';
+} from '../data/demoData';
 import { BookCoverArt } from './BookCoverArt';
 import { CrosshairMark } from './BrandMark';
 import { Reveal } from './Reveal';
@@ -322,7 +324,7 @@ export const PersonalLibraryPage: React.FC<PersonalLibraryPageProps> = ({ onNavi
 
                   {/* Right: Reading Progress & Actions */}
                   <div className="flex flex-col md:col-span-7">
-                    <span className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#D99A26]">
+                    <span className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#8F600B]">
                       CONTINUE READING
                     </span>
 

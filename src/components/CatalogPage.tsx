@@ -171,19 +171,19 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onOpenBook }) => {
               {/* Editorial Summary Row */}
               <div className="mt-10 grid max-w-[420px] grid-cols-3 gap-4 border-t border-[#0A1F44]/12 pt-5 sm:gap-6">
                 <div className="flex flex-col gap-1 border-r border-[#0A1F44]/10 pr-3">
-                  <span className="font-serif text-[19px] font-medium leading-none tabular-nums text-[#D99A26]">
+                  <span className="font-serif text-[19px] font-medium leading-none tabular-nums text-[#8F600B]">
                     06
                   </span>
                   <span className="font-sans text-[10.5px] text-[#0A1F44]/68">Titles in print</span>
                 </div>
                 <div className="flex flex-col gap-1 border-r border-[#0A1F44]/10 pr-3">
-                  <span className="font-serif text-[19px] font-medium leading-none tabular-nums text-[#D99A26]">
+                  <span className="font-serif text-[19px] font-medium leading-none tabular-nums text-[#8F600B]">
                     04
                   </span>
                   <span className="font-sans text-[10.5px] text-[#0A1F44]/68">Categories</span>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <span className="font-serif text-[19px] font-medium leading-none tabular-nums text-[#D99A26]">
+                  <span className="font-serif text-[19px] font-medium leading-none tabular-nums text-[#8F600B]">
                     100%
                   </span>
                   <span className="font-sans text-[10.5px] text-[#0A1F44]/68">
@@ -363,7 +363,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onOpenBook }) => {
 
                     {/* Card Details */}
                     <div className="flex flex-1 flex-col pt-4">
-                      <span className="font-sans text-[9px] font-medium uppercase tracking-[0.22em] text-[#D99A26] sm:text-[9.5px]">
+                      <span className="font-sans text-[9px] font-medium uppercase tracking-[0.22em] text-[#8F600B] sm:text-[9.5px]">
                         {book.category}
                       </span>
 

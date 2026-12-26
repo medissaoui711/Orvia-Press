@@ -36,6 +36,9 @@ export const LatestReleasesSection: React.FC<LatestReleasesSectionProps> = ({ on
                 {/* Book display stage */}
                 <a
                   href={book.href}
+                  onClick={(e) => {
+                    if (book.href === '#') e.preventDefault();
+                  }}
                   aria-label={`View ${book.title}`}
                   className="relative flex items-center justify-center pt-4 pb-9 focus-visible:outline-offset-4"
                 >
@@ -47,7 +50,14 @@ export const LatestReleasesSection: React.FC<LatestReleasesSectionProps> = ({ on
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <h3 className="font-serif text-[25px] font-medium leading-[1.15] text-[#0A1F44] transition-colors group-hover:text-[#071734]">
-                        <a href={book.href}>{book.title}</a>
+                        <a
+                          href={book.href}
+                          onClick={(e) => {
+                            if (book.href === '#') e.preventDefault();
+                          }}
+                        >
+                          {book.title}
+                        </a>
                       </h3>
                       <p className="mt-1.5 font-sans text-[12.5px] leading-[1.5] text-[#0A1F44]/68">
                         {book.subtitle}
@@ -66,6 +76,9 @@ export const LatestReleasesSection: React.FC<LatestReleasesSectionProps> = ({ on
 
                     <a
                       href={book.href}
+                      onClick={(e) => {
+                        if (book.href === '#') e.preventDefault();
+                      }}
                       aria-label={`Open ${book.title}`}
                       className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0A1F44]/22 text-[#0A1F44] transition-all duration-200 hover:border-[#0A1F44] hover:bg-[#0A1F44] hover:text-[#FAF6EE]"
                     >

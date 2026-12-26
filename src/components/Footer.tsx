@@ -52,6 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <div className="mt-6 flex flex-wrap items-center gap-5 text-[11.5px] text-[#0A1F44]/72">
               <a
                 href="#"
+                onClick={(e) => handleLinkClick(e, '#')}
                 className="inline-flex items-center gap-1.5 transition-colors hover:text-[#0A1F44]"
               >
                 <svg
@@ -71,6 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
               <a
                 href="#"
+                onClick={(e) => handleLinkClick(e, '#')}
                 className="inline-flex items-center gap-1.5 transition-colors hover:text-[#0A1F44]"
               >
                 <svg
@@ -89,6 +91,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
               <a
                 href="#"
+                onClick={(e) => handleLinkClick(e, '#')}
                 aria-label="X"
                 className="inline-flex items-center transition-colors hover:text-[#0A1F44]"
               >
@@ -149,6 +152,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <div className="mt-6 flex w-full max-w-[240px] flex-col gap-3 border-t border-[#0A1F44]/12 pt-5">
               <a
                 href="#philosophy"
+                onClick={(e) => handleLinkClick(e, '#philosophy')}
                 className="inline-flex items-center gap-2 font-sans text-[9.5px] font-medium uppercase tracking-[0.2em] text-[#0A1F44]/72 transition-colors hover:text-[#0A1F44] lg:justify-center"
               >
                 <span>EST. 2026</span>

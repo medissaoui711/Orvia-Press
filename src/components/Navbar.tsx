@@ -111,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView = 'home', onNavigate 
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleLinkClick(e, item.href)}
-                className="flex min-h-[44px] items-center border-b border-[#0A1F44]/8 text-[15px] font-medium text-[#0A1F44] transition-colors hover:text-[#D99A26]"
+                className="flex min-h-[44px] items-center border-b border-[#0A1F44]/8 text-[15px] font-medium text-[#0A1F44] transition-colors hover:text-[#8F600B]"
               >
                 {item.label}
               </a>
