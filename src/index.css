@@ -65,6 +65,38 @@
   transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Interactive hero book (Message 09): CSS 3D only, no library.
+   pan-y keeps vertical page scrolling free while horizontal drags rotate. */
+.hero-book-scene {
+  perspective: 1400px;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-book {
+  /* Book width per breakpoint, mirrors the width classes on the element;
+     spine/page faces translate by half of it to sit on the side edges. */
+  --bw: 198px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .hero-book { --bw: 228px; }
+}
+
+@media (min-width: 768px) {
+  .hero-book { --bw: 224px; }
+}
+
+@media (min-width: 1024px) {
+  .hero-book { --bw: 260px; }
+}
+
+@media (min-width: 1280px) {
+  .hero-book { --bw: 286px; }
+}
+
 @media (hover: hover) {
   .book-card-trigger:hover .book-stage {
     transform: translate3d(0, -4px, 0);

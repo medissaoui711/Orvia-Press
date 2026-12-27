@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useCallback, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { FEATURED_RELEASE, HERO_MINI_PRINCIPLES } from '../data/homepage';
-import { BookCoverArt } from './BookCoverArt';
+import { HeroBook3D } from './HeroBook3D';
 import { CrosshairMark } from './BrandMark';
 import { HeroOrbitBg } from './OrbitMotifs';
 
@@ -10,6 +10,16 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
+  const orbitRef = useRef<HTMLDivElement>(null);
+  // Orbit rings drift at a different depth than the book (light parallax);
+  // their design is unchanged, only the wrapper offset moves a few px.
+  const onBookParallax = useCallback((x: number, y: number) => {
+    const el = orbitRef.current;
+    if (el) {
+      el.style.transform = `translate(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${y.toFixed(2)}px))`;
+    }
+  }, []);
+
   return (
     <section
       aria-label="Featured editorial introduction"
@@ -93,19 +103,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             {/* 3D Book + tight anchored orbital rings strictly behind it */}
             <div className="book-card-trigger relative isolate flex items-center justify-center px-6 py-8 sm:px-10 sm:py-10 lg:mb-2 lg:px-8 lg:py-8">
               <div
+                ref={orbitRef}
                 aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-[410px] -translate-x-1/2 -translate-y-1/2 opacity-90 sm:w-[490px] md:w-[480px] lg:w-[630px] xl:w-[700px]"
+                className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-[410px] opacity-90 sm:w-[490px] md:w-[480px] lg:w-[630px] xl:w-[700px]"
+                style={{ transform: 'translate(-50%, -50%)' }}
               >
                 <HeroOrbitBg className="orbit-drift h-auto w-full" />
               </div>
-              <a
-                href={FEATURED_RELEASE.href}
-                aria-label="Discover Answer Faster, Stay Human"
-                className="relative z-20 block focus-visible:outline-offset-8"
-                style={{ transform: 'translateZ(0)' }}
-              >
-                <BookCoverArt bookId="answer-faster-stay-human" size="hero" />
-              </a>
+              <HeroBook3D onParallax={onBookParallax} />
             </div>
 
             {/* Featured Release Metadata */}
