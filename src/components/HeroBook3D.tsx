@@ -101,8 +101,8 @@ export const HeroBook3D: React.FC<HeroBook3DProps> = ({ onParallax }) => {
         s.tiltY += (s.targetTiltY - s.tiltY) * 0.08;
       }
 
-      const ry = s.angle + (s.dragging || s.hovering ? s.tiltY : breathY);
-      const rx = s.dragging || s.hovering ? s.tiltX : breathX;
+      const ry = s.angle + s.tiltY + breathY;
+      const rx = s.tiltX + breathX;
       book.style.transform = `rotateY(${ry.toFixed(3)}deg) rotateX(${rx.toFixed(3)}deg)`;
 
       const shadow = shadowRef.current;
@@ -176,7 +176,7 @@ export const HeroBook3D: React.FC<HeroBook3DProps> = ({ onParallax }) => {
     if (!s.dragging) return;
     s.dragging = false;
     touch();
-    if (s.dragMoved <= 6) {
+    if (e.type !== 'pointercancel' && s.dragMoved <= 6) {
       // Tap / click: a second one in quick succession flips and stays.
       const now = performance.now();
       const near =
