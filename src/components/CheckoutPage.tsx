@@ -202,7 +202,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
           <div className="flex items-center gap-1.5 font-sans text-[11.5px] text-[#0A1F44]/68">
             <Lock className="h-3.5 w-3.5 text-[#D99A26]" strokeWidth={1.7} aria-hidden="true" />
-            <span>Secure checkout</span>
+            <span>Checkout preview</span>
           </div>
         </div>
       </div>
@@ -398,7 +398,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                           <span aria-hidden="true" className="text-[#0A1F44]/30">
                             ·
                           </span>
-                          <span>Delivered instantly</span>
+                          <span>Delivery details at launch</span>
                         </div>
 
                         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#0A1F44]/8 pt-3.5">
@@ -487,7 +487,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
                 {/* Quiet Trust Line below left column */}
                 <p className="mt-6 text-center font-sans text-[11px] text-[#0A1F44]/68">
-                  Instant delivery
+                  Delivery after payment opens
                   <span aria-hidden="true" className="mx-2.5 text-[#D99A26]">
                     ·
                   </span>
@@ -633,7 +633,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                     </button>
 
                     <p className="mt-3 text-center font-sans text-[10.5px] text-[#FAF6EE]/62">
-                      Instant access after payment. No account required.
+                      Payment is being set up. No payment is taken yet.
                     </p>
                   </form>
 
@@ -651,7 +651,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                         aria-hidden="true"
                       />
                       <div>
-                        <p className="text-[11px] font-medium text-[#FAF6EE]">Instant delivery</p>
+                        <p className="text-[11px] font-medium text-[#FAF6EE]">Delivery after payment opens</p>
                         <p className="mt-0.5 text-[10px] leading-[1.45] text-[#FAF6EE]/60">
                           Files sent to your email right away
                         </p>
@@ -665,9 +665,9 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                         aria-hidden="true"
                       />
                       <div>
-                        <p className="text-[11px] font-medium text-[#FAF6EE]">Secure payment</p>
+                        <p className="text-[11px] font-medium text-[#FAF6EE]">Payment being set up</p>
                         <p className="mt-0.5 text-[10px] leading-[1.45] text-[#FAF6EE]/60">
-                          Encrypted 256-bit SSL checkout
+                          No payment is taken yet
                         </p>
                       </div>
                     </div>
@@ -679,9 +679,9 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                         aria-hidden="true"
                       />
                       <div>
-                        <p className="text-[11px] font-medium text-[#FAF6EE]">14-day guarantee</p>
+                        <p className="text-[11px] font-medium text-[#FAF6EE]">Refund policy pending</p>
                         <p className="mt-0.5 text-[10px] leading-[1.45] text-[#FAF6EE]/60">
-                          Full refund, no questions asked
+                          Published before the first sale
                         </p>
                       </div>
                     </div>

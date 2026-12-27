@@ -14,7 +14,7 @@ interface BookPreviewStageProps {
  */
 export const BookPreviewStage: React.FC<BookPreviewStageProps> = ({ mode }) => {
   if (mode === 'cover') {
-    return <BookCoverArt bookId="deep-focus-os" size="hero" />;
+    return <BookCoverArt bookId="answer-faster-stay-human" size="hero" />;
   }
 
   if (mode === 'spread') {
@@ -45,12 +45,11 @@ export const BookPreviewStage: React.FC<BookPreviewStageProps> = ({ mode }) => {
               </h3>
               <span aria-hidden="true" className="mt-2.5 block h-[1px] w-7 bg-[#D99A26]" />
               <p className="mt-3 font-serif text-[8px] sm:text-[9px] italic leading-[1.5] text-[#0A1F44]/72">
-                Focus is not a personality trait. It is an environment you design once and return to
-                every morning.
+                Routine questions get approved answers. Sensitive messages stay with the owner.
               </p>
             </div>
             <div className="flex items-center justify-between border-t border-[#0A1F44]/10 pt-2 font-sans text-[6px] uppercase tracking-[0.18em] text-[#0A1F44]/48">
-              <span>DEEP FOCUS OS</span>
+              <span>ANSWER FASTER</span>
               <span className="tabular-nums">12</span>
             </div>
           </div>
@@ -59,13 +58,13 @@ export const BookPreviewStage: React.FC<BookPreviewStageProps> = ({ mode }) => {
           <div className="flex flex-col justify-between bg-[#FAF6EE]/65 p-[11%] text-[#0A1F44]">
             <div>
               <span className="font-sans text-[6px] sm:text-[7px] uppercase tracking-[0.22em] text-[#0A1F44]/55">
-                THE DISTRACTION AUDIT
+                THE TRIAGE SYSTEM
               </span>
               <div className="mt-3 flex flex-col gap-2.5">
                 {[
-                  { num: '01', label: 'Notifications', rule: 'Batch to twice daily' },
-                  { num: '02', label: 'Open tabs', rule: 'One active window' },
-                  { num: '03', label: 'First hour', rule: 'Output before input' },
+                  { num: '01', label: 'Answer', rule: 'Approved routine replies' },
+                  { num: '02', label: 'Draft', rule: 'AI drafts, owner approves' },
+                  { num: '03', label: 'Escalate', rule: 'Human decides sensitive cases' },
                 ].map((row) => (
                   <div key={row.num} className="border-b border-[#0A1F44]/10 pb-2">
                     <div className="flex items-center gap-1.5">
@@ -239,9 +238,7 @@ export const BookThumbnailTile: React.FC<ThumbnailTileProps> = ({
               className="uppercase leading-[0.86] tracking-[-0.02em]"
               style={{ fontFamily: 'var(--font-cover)' }}
             >
-              <div className="text-[11px] font-extrabold text-[#0A1F44]">DEEP</div>
-              <div className="text-[11px] font-extrabold text-[#0A1F44]">FOCUS</div>
-              <div className="text-[11px] font-extrabold text-[#163F88]">OS</div>
+              <img src="/covers/answer-faster-stay-human.png" alt="" className="h-full w-full object-contain" />
             </div>
             <svg
               aria-hidden="true"

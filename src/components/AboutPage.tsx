@@ -57,7 +57,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'refund',
     question: 'What is your refund policy?',
     answer:
-      'We offer a 14-day refund guarantee. If a book is not the right fit for your work, reply to your receipt email within 14 days for a full refund — no questions asked.',
+      'Payment is not open yet, so no refund policy is in force. The policy will be published here before the first sale.',
   },
   {
     id: 'updates',

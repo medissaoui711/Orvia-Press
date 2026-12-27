@@ -1,4 +1,6 @@
 export type BookId =
+  | 'answer-faster-stay-human'
+  | 'priced-to-be-chosen'
   | 'deep-focus-os'
   | 'the-solo-founder'
   | 'prompt-to-profit'
@@ -8,7 +10,8 @@ export type BookId =
   | 'designing-your-life'
   | 'the-systems-workbook';
 
-export type BookCategory = 'Systems' | 'Solo Business' | 'Money' | 'AI Workflows';
+export type BookCategory = 'Practical AI' | 'Systems' | 'Solo Business' | 'Money' | 'AI Workflows';
+export type BookStatus = 'available' | 'coming-soon' | 'roadmap';
 
 export interface BookChapter {
   number: string;
@@ -32,6 +35,9 @@ export interface CatalogBook {
   price: string;
   releaseOrder: number; // Higher = newer (used for "Latest" sort)
   href: string;
+  status: BookStatus;
+  statusLabel: string;
+  coverImage?: string;
   keywords: string[];
 }
 
@@ -56,6 +62,7 @@ export interface BookDetail extends CatalogBook {
 
 export const CATALOG_CATEGORIES: ('All Books' | BookCategory)[] = [
   'All Books',
+  'Practical AI',
   'Systems',
   'Solo Business',
   'Money',
@@ -65,109 +72,114 @@ export const CATALOG_CATEGORIES: ('All Books' | BookCategory)[] = [
 /**
  * Single source of truth for the featured book (used by Homepage, Catalog, and Book Page).
  */
-export const DEEP_FOCUS_OS: BookDetail = {
-  id: 'deep-focus-os',
-  category: 'Systems',
+export const FEATURED_BOOK: BookDetail = {
+  id: 'answer-faster-stay-human',
+  category: 'Practical AI',
   volume: 'Vol. 01',
   year: '2026',
-  title: 'Deep Focus OS',
-  subtitle: 'A System for Work in a Distracted World',
+  title: 'Answer Faster, Stay Human',
+  subtitle: 'A Practical Guide to Automating Customer Service with AI for Small Businesses — Without Sounding Like a Robot',
   description:
-    'A practical operating system for attention, environment, and output — designed for creators, founders, and independent professionals who need to do deep work on their own terms.',
-  priceAmount: 24,
-  price: '$24',
-  currencyNote: 'USD — DIGITAL EDITION',
-  deliveryNote: 'Instant access\nafter purchase',
-  releaseOrder: 6,
-  href: '#/books/deep-focus-os',
-  keywords: ['focus', 'attention', 'deep work', 'systems', 'output', 'environment'],
+    'A supervised system for small-business customer messages: AI sorts, drafts, and answers the routine, while the owner decides anything sensitive. Includes 22 message templates, 13 prompts, and checklists.',
+  priceAmount: 19,
+  price: '$19',
+  currencyNote: 'USD — LAUNCH PRICE (REGULAR $24)',
+  deliveryNote: 'Payment is being set up.\nNo payment is taken yet.',
+  releaseOrder: 100,
+  href: '#/books/answer-faster-stay-human',
+  status: 'available',
+  statusLabel: 'First real release · Payment being set up',
+  coverImage: '/covers/answer-faster-stay-human.png',
+  keywords: ['customer service','ai automation','small business','whatsapp','inbox','templates'],
   specs: [
-    { label: 'PAGES', value: '148 pages', icon: 'pages' },
-    { label: 'DELIVERY', value: 'Instant delivery', icon: 'delivery' },
-    { label: 'FORMATS', value: 'PDF + ePub', icon: 'formats' },
-    { label: 'UPDATES', value: 'Free updates', icon: 'updates' },
+    { label: 'PAGES', value: '167 pages', icon: 'pages' },
+    { label: 'STATUS', value: 'Payment being set up', icon: 'delivery' },
+    { label: 'FORMATS', value: 'PDF + EPUB', icon: 'formats' },
+    { label: 'SAMPLE', value: 'Free first chapter', icon: 'updates' },
   ],
-  pillars: ['CONCENTRATION', 'CLARITY', 'OUTPUT'],
-  chaptersIntro:
-    'Six concise chapters and three working systems — each with checklists, templates, and a weekly reset to put focus into practice.',
+  pillars: ['TRIAGE','VOICE','HUMAN JUDGMENT'],
+  chaptersIntro: 'Eleven chapters, 22 message templates, 13 prompts, and checklists — a complete operating system for customer messages.',
   chapters: [
-    {
-      number: '01',
-      title: 'Attention',
-      description:
-        'Reclaim your focus with time-blocking, deep work rituals, and a distraction audit.',
-      page: 'p. 12',
-    },
-    {
-      number: '02',
-      title: 'Environment',
-      description:
-        'Design a workspace and digital environment that protects quiet, sustained effort.',
-      page: 'p. 38',
-    },
-    {
-      number: '03',
-      title: 'Rituals',
-      description:
-        'Morning, midday, and shutdown routines that make deep work repeatable.',
-      page: 'p. 64',
-    },
-    {
-      number: '04',
-      title: 'Energy',
-      description:
-        'Work with your natural rhythm — plan sprints, recovery, and single-tasking.',
-      page: 'p. 88',
-    },
-    {
-      number: '05',
-      title: 'Output',
-      description:
-        'Turn focused hours into finished work with weekly planning and review.',
-      page: 'p. 112',
-    },
-    {
-      number: '06',
-      title: 'The System',
-      description:
-        'Bring it together: your personal Focus OS, maintained in under 30 minutes a week.',
-      page: 'p. 134',
-    },
+    { number: '01', title: 'The Inbox That Runs Your Business', description: 'See where customer messages consume the owner’s day.', page: '' },
+    { number: '02', title: 'Know Your Questions', description: 'Inventory questions before automating anything.', page: '' },
+    { number: '03', title: 'Your Voice and Your Facts', description: 'A one-page brief that keeps AI on-brand and accurate.', page: '' },
+    { number: '04', title: 'Choosing Your Tools', description: 'Pick tools without buying the wrong thing.', page: '' },
+    { number: '05', title: 'The Triage System', description: 'Answer, draft, or escalate — every message has a lane.', page: '' },
+    { number: '06', title: 'Drafting Replies That Sound Like You', description: 'Prompts and checks for human-sounding drafts.', page: '' },
+    { number: '07', title: 'The Routine Questions', description: 'Answer routine questions in minutes, with a human exit.', page: '' },
+    { number: '08', title: 'Complaints and Refunds', description: 'Handle the messages that matter most.', page: '' },
+    { number: '09', title: 'Follow-Ups Without Spamming', description: 'Bring customers back with consent and timing.', page: '' },
+    { number: '10', title: 'Measuring What Matters', description: 'A weekly scorecard for speed and quality.', page: '' },
+    { number: '11', title: 'Your 30-Day Implementation Plan', description: 'Install the system day by day.', page: '' }
   ],
   quote: {
-    beforeItalic: 'Focus is not about doing more. It is about choosing ',
-    italic: 'what matters',
-    afterItalic: ' — and protecting it, every day.',
-    attribution: 'DEEP FOCUS OS, VOL. 01',
+    beforeItalic: 'Speed is useful only when customers still feel ',
+    italic: 'a human is responsible',
+    afterItalic: '.',
+    attribution: 'ANSWER FASTER, STAY HUMAN',
   },
-  closingNote:
-    'Read the first chapter free and see if this system is for your next season of work.',
+  closingNote: 'Read the free first chapter. Payment is being set up, so no payment is taken yet.',
 };
+
+/** Backwards-compatible alias during the Orvia transition. */
+export const DEEP_FOCUS_OS = FEATURED_BOOK;
 
 /**
  * Shared catalog of all 6 approved Library titles (single source of truth).
  */
 export const CATALOG_BOOKS: CatalogBook[] = [
   {
-    id: DEEP_FOCUS_OS.id,
-    category: DEEP_FOCUS_OS.category,
-    title: DEEP_FOCUS_OS.title,
-    subtitle: DEEP_FOCUS_OS.subtitle,
-    priceAmount: DEEP_FOCUS_OS.priceAmount,
-    price: DEEP_FOCUS_OS.price,
-    releaseOrder: DEEP_FOCUS_OS.releaseOrder,
-    href: DEEP_FOCUS_OS.href,
-    keywords: DEEP_FOCUS_OS.keywords,
+    id: FEATURED_BOOK.id,
+    category: FEATURED_BOOK.category,
+    title: FEATURED_BOOK.title,
+    subtitle: FEATURED_BOOK.subtitle,
+    priceAmount: FEATURED_BOOK.priceAmount,
+    price: FEATURED_BOOK.price,
+    releaseOrder: FEATURED_BOOK.releaseOrder,
+    href: FEATURED_BOOK.href,
+    status: FEATURED_BOOK.status,
+    statusLabel: FEATURED_BOOK.statusLabel,
+    coverImage: FEATURED_BOOK.coverImage,
+    keywords: FEATURED_BOOK.keywords,
+  },
+  {
+    id: 'priced-to-be-chosen',
+    category: 'Practical AI',
+    title: 'Priced to Be Chosen',
+    subtitle: 'Freelance pricing and Upwork proposals that earn a reply',
+    priceAmount: 0,
+    price: '',
+    releaseOrder: 99,
+    href: '#/sample/priced-to-be-chosen',
+    status: 'coming-soon',
+    statusLabel: 'Coming soon · Free diagnostic sample',
+    coverImage: '/covers/priced-to-be-chosen.png',
+    keywords: ['freelance','pricing','upwork','proposals','connects'],
+  },
+  {
+    id: 'deep-focus-os',
+    category: 'Systems',
+    title: 'Deep Focus OS',
+    subtitle: 'A system for work in a distracted world',
+    priceAmount: 0,
+    price: '',
+    releaseOrder: 6,
+    href: '#',
+    status: 'roadmap',
+    statusLabel: 'Roadmap · Not yet in production',
+    keywords: ['focus','attention','deep work','systems'],
   },
   {
     id: 'the-solo-founder',
     category: 'Solo Business',
     title: 'The Solo Founder',
     subtitle: 'Building a business of one',
-    priceAmount: 22,
-    price: '$22',
+    priceAmount: 0,
+    price: '',
     releaseOrder: 5,
     href: '#',
+    status: 'roadmap',
+    statusLabel: 'Roadmap · Not yet in production',
     keywords: ['solo', 'founder', 'business', 'one-person', 'independent'],
   },
   {
@@ -175,10 +187,12 @@ export const CATALOG_BOOKS: CatalogBook[] = [
     category: 'AI Workflows',
     title: 'Prompt to Profit',
     subtitle: 'Practical AI workflows that earn',
-    priceAmount: 29,
-    price: '$29',
+    priceAmount: 0,
+    price: '',
     releaseOrder: 4,
     href: '#',
+    status: 'roadmap',
+    statusLabel: 'Roadmap · Not yet in production',
     keywords: ['prompt', 'profit', 'ai', 'workflows', 'automation'],
   },
   {
@@ -186,10 +200,12 @@ export const CATALOG_BOOKS: CatalogBook[] = [
     category: 'Money',
     title: 'Money Rewired',
     subtitle: 'A calmer system for personal finance',
-    priceAmount: 24,
-    price: '$24',
+    priceAmount: 0,
+    price: '',
     releaseOrder: 3,
     href: '#',
+    status: 'roadmap',
+    statusLabel: 'Roadmap · Not yet in production',
     keywords: ['money', 'finance', 'personal', 'budget', 'calm'],
   },
   {
@@ -197,10 +213,12 @@ export const CATALOG_BOOKS: CatalogBook[] = [
     category: 'AI Workflows',
     title: 'The Automated Freelancer',
     subtitle: 'Systems to scale your freelance practice',
-    priceAmount: 26,
-    price: '$26',
+    priceAmount: 0,
+    price: '',
     releaseOrder: 2,
     href: '#',
+    status: 'roadmap',
+    statusLabel: 'Roadmap · Not yet in production',
     keywords: ['automated', 'freelancer', 'scale', 'practice', 'workflows', 'ai'],
   },
   {
@@ -208,10 +226,12 @@ export const CATALOG_BOOKS: CatalogBook[] = [
     category: 'Systems',
     title: 'Quiet Morning Systems',
     subtitle: 'Routines for deep, calm work',
-    priceAmount: 18,
-    price: '$18',
+    priceAmount: 0,
+    price: '',
     releaseOrder: 1,
     href: '#',
+    status: 'roadmap',
+    statusLabel: 'Roadmap · Not yet in production',
     keywords: ['quiet', 'morning', 'routines', 'calm', 'systems', 'habits'],
   },
 ];
@@ -224,10 +244,12 @@ export const DESIGNING_YOUR_LIFE: CatalogBook = {
   category: 'Systems',
   title: 'Designing Your Life',
   subtitle: 'A workbook for intentional living',
-  priceAmount: 20,
-  price: '$20',
+  priceAmount: 0,
+  price: '',
   releaseOrder: 0,
   href: '#',
+  status: 'roadmap',
+  statusLabel: 'Roadmap · Not yet in production',
   keywords: ['designing', 'life', 'workbook', 'intentional'],
 };
 
@@ -243,16 +265,20 @@ export const THE_SYSTEMS_WORKBOOK: CatalogBook = {
   price: '',
   releaseOrder: -1,
   href: '#',
+  status: 'roadmap',
+  statusLabel: 'Roadmap · Not yet in production',
   keywords: ['systems', 'workbook', 'templates', 'checklists', 'tools'],
 };
 
 export const BOOKS_BY_ID: Record<BookId, CatalogBook> = {
-  'deep-focus-os': DEEP_FOCUS_OS,
-  'the-solo-founder': CATALOG_BOOKS[1],
-  'prompt-to-profit': CATALOG_BOOKS[2],
-  'money-rewired': CATALOG_BOOKS[3],
-  'the-automated-freelancer': CATALOG_BOOKS[4],
-  'quiet-morning-systems': CATALOG_BOOKS[5],
+  'answer-faster-stay-human': FEATURED_BOOK,
+  'priced-to-be-chosen': CATALOG_BOOKS[1],
+  'deep-focus-os': CATALOG_BOOKS[2],
+  'the-solo-founder': CATALOG_BOOKS[3],
+  'prompt-to-profit': CATALOG_BOOKS[4],
+  'money-rewired': CATALOG_BOOKS[5],
+  'the-automated-freelancer': CATALOG_BOOKS[6],
+  'quiet-morning-systems': CATALOG_BOOKS[7],
   'designing-your-life': DESIGNING_YOUR_LIFE,
   'the-systems-workbook': THE_SYSTEMS_WORKBOOK,
 };

@@ -100,18 +100,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
               </div>
               <a
                 href={FEATURED_RELEASE.href}
-                aria-label="Discover Deep Focus OS"
+                aria-label="Discover Answer Faster, Stay Human"
                 className="relative z-20 block focus-visible:outline-offset-8"
                 style={{ transform: 'translateZ(0)' }}
               >
-                <BookCoverArt bookId="deep-focus-os" size="hero" />
+                <BookCoverArt bookId="answer-faster-stay-human" size="hero" />
               </a>
             </div>
 
             {/* Featured Release Metadata */}
             <div className="relative z-10 w-full max-w-[230px] text-center lg:mb-6 lg:w-[196px] lg:shrink-0 lg:text-left">
               <p className="font-sans text-[9.5px] font-medium uppercase tracking-[0.22em] text-[#0A1F44]/55">
-                FEATURED RELEASE
+                FIRST REAL RELEASE
               </p>
               <h2 className="mt-2 font-serif text-[26px] font-normal italic leading-[1.1] text-[#0A1F44]">
                 {FEATURED_RELEASE.title}

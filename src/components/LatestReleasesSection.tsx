@@ -23,7 +23,7 @@ export const LatestReleasesSection: React.FC<LatestReleasesSectionProps> = ({ on
             id="latest-heading"
             className="whitespace-nowrap font-sans text-[10.5px] font-medium uppercase tracking-[0.26em] text-[#0A1F44]/75"
           >
-            LATEST FROM THE PRESS
+            COMING SOON & ROADMAP
           </h2>
           <span aria-hidden="true" className="h-[1px] flex-1 bg-[#0A1F44]/10" />
         </div>

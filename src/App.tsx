@@ -17,6 +17,7 @@ import { NewsletterSection } from './components/NewsletterSection';
 import { PersonalLibraryPage } from './components/PersonalLibraryPage';
 import { PhilosophySection } from './components/PhilosophySection';
 import { PrinciplesSection } from './components/PrinciplesSection';
+import { SamplePage } from './components/SamplePage';
 import { BOOKS_BY_ID, DEEP_FOCUS_OS, type BookId } from './data/books';
 
 export type AppView =
@@ -26,12 +27,14 @@ export type AppView =
   | 'checkout'
   | 'library'
   | 'about'
+  | 'sample'
   | 'not-found';
 
 const CATALOG_ROUTE = '#/books';
 const LIBRARY_ROUTE = '#/library';
 const ABOUT_ROUTE = '#/about';
 const CHECKOUT_ROUTE = '#/checkout';
+const SAMPLE_ROUTE = '#/sample/priced-to-be-chosen';
 const CART_STORAGE_KEY = 'orvia-press-cart-v1';
 const HOME_ANCHORS = new Set(['#books', '#principles', '#philosophy', '#newsletter']);
 
@@ -42,6 +45,7 @@ const resolveView = (hash: string): AppView => {
   if (hash === LIBRARY_ROUTE) return 'library';
   if (hash === ABOUT_ROUTE) return 'about';
   if (hash === CHECKOUT_ROUTE) return 'checkout';
+  if (hash === SAMPLE_ROUTE) return 'sample';
   return 'not-found';
 };
 
@@ -135,6 +139,13 @@ export default function App() {
       return;
     }
 
+    if (href === SAMPLE_ROUTE) {
+      window.location.hash = href;
+      setView('sample');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
     // Section anchor link on Homepage (e.g. #books, #principles, #philosophy)
     if (HOME_ANCHORS.has(href)) {
       const targetId = href.slice(1);
@@ -177,7 +188,7 @@ export default function App() {
     setCartIds([DEEP_FOCUS_OS.id]);
   }, []);
 
-  const navbarActiveView = view === 'not-found' ? undefined : view;
+  const navbarActiveView = view === 'not-found' || view === 'sample' ? undefined : view;
 
   return (
     <div className="min-h-screen bg-[#FAF6EE] text-[#0A1F44]">
@@ -191,6 +202,7 @@ export default function App() {
           />
         )}
         {view === 'catalog' && <CatalogPage onOpenBook={handleNavigate} />}
+        {view === 'sample' && <SamplePage />}
         {view === 'library' && <PersonalLibraryPage onNavigate={handleNavigate} />}
         {view === 'about' && <AboutPage />}
         {view === 'checkout' && (

@@ -172,13 +172,13 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onOpenBook }) => {
               <div className="mt-10 grid max-w-[420px] grid-cols-3 gap-4 border-t border-[#0A1F44]/12 pt-5 sm:gap-6">
                 <div className="flex flex-col gap-1 border-r border-[#0A1F44]/10 pr-3">
                   <span className="font-serif text-[19px] font-medium leading-none tabular-nums text-[#8F600B]">
-                    06
+                    01
                   </span>
-                  <span className="font-sans text-[10.5px] text-[#0A1F44]/68">Titles in print</span>
+                  <span className="font-sans text-[10.5px] text-[#0A1F44]/68">Real release</span>
                 </div>
                 <div className="flex flex-col gap-1 border-r border-[#0A1F44]/10 pr-3">
                   <span className="font-serif text-[19px] font-medium leading-none tabular-nums text-[#8F600B]">
-                    04
+                    05
                   </span>
                   <span className="font-sans text-[10.5px] text-[#0A1F44]/68">Categories</span>
                 </div>
@@ -200,15 +200,15 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onOpenBook }) => {
               </div>
               <div className="mt-2 text-right font-sans">
                 <p className="text-[9.5px] font-medium uppercase tracking-[0.22em] text-[#0A1F44]/72">
-                  SIX SYSTEMS FOR
+                  ONE REAL RELEASE,
                   <br />
-                  MODERN WORK
+                  A ROADMAP AFTER IT
                 </p>
                 <span
                   aria-hidden="true"
                   className="mt-2 inline-block h-[1px] w-6 bg-[#D99A26]"
                 />
-                <p className="mt-1.5 text-[11px] text-[#0A1F44]/62">New titles added quarterly.</p>
+                <p className="mt-1.5 text-[11px] text-[#0A1F44]/62">Roadmap titles enter production only after demand analysis.</p>
               </div>
             </div>
           </div>
@@ -364,7 +364,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onOpenBook }) => {
                     {/* Card Details */}
                     <div className="flex flex-1 flex-col pt-4">
                       <span className="font-sans text-[9px] font-medium uppercase tracking-[0.22em] text-[#8F600B] sm:text-[9.5px]">
-                        {book.category}
+                        {book.category} · {book.statusLabel}
                       </span>
 
                       <h2 className="mt-1 font-serif text-[18px] font-medium leading-[1.16] text-[#0A1F44] sm:text-[23px] lg:text-[25px]">
@@ -387,7 +387,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onOpenBook }) => {
                           <span aria-hidden="true" className="mr-1.5 text-[#0A1F44]/35">
                             —
                           </span>
-                          {book.price}
+                          {book.price || book.statusLabel}
                         </span>
 
                         <a

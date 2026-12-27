@@ -49,7 +49,7 @@ export const HERO_MINI_PRINCIPLES = [
 export const FEATURED_RELEASE: BookItem = {
   id: DEEP_FOCUS_OS.id,
   title: DEEP_FOCUS_OS.title,
-  subtitle: 'A System for Work\nin a Distracted World',
+  subtitle: 'Automating customer service\nwithout sounding like a robot',
   volume: DEEP_FOCUS_OS.volume,
   year: DEEP_FOCUS_OS.year,
   price: DEEP_FOCUS_OS.price,
@@ -78,20 +78,20 @@ export const PRINCIPLES: PrincipleItem[] = [
     titleLine1: 'Published',
     titleLine2: 'digitally',
     description:
-      'Beautifully crafted digital editions for instant delivery, thoughtful on every device, and made to last.',
+      'Beautifully crafted digital editions for delivery once payment opens, thoughtful on every device, and made to last.',
     icon: 'tablet',
   },
 ];
 
 export const LATEST_BOOKS: BookItem[] = [
+  BOOKS_BY_ID['priced-to-be-chosen'],
+  BOOKS_BY_ID['deep-focus-os'],
   BOOKS_BY_ID['the-solo-founder'],
-  BOOKS_BY_ID['quiet-morning-systems'],
-  BOOKS_BY_ID['designing-your-life'],
 ].map((book) => ({
   id: book.id,
   title: book.title,
   subtitle: book.subtitle,
-  price: book.price,
+  price: book.price || book.statusLabel,
   href: book.href,
 }));
 

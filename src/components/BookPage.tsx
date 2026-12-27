@@ -42,8 +42,8 @@ export const BookPage: React.FC<BookPageProps> = ({ onBackHome, onOpenCatalog, o
   const [previewMode, setPreviewMode] = useState<BookPreviewMode>('cover');
   const book = DEEP_FOCUS_OS;
 
-  const leftChapters = book.chapters.slice(0, 3);
-  const rightChapters = book.chapters.slice(3, 6);
+  const leftChapters = book.chapters.slice(0, 6);
+  const rightChapters = book.chapters.slice(6);
 
   const scrollToChapters = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
@@ -177,16 +177,15 @@ export const BookPage: React.FC<BookPageProps> = ({ onBackHome, onOpenCatalog, o
                   }}
                   className="inline-flex min-h-[46px] items-center gap-2.5 whitespace-nowrap rounded-full bg-[#D99A26] px-7 py-3 font-sans text-[13px] font-medium text-[#0A1F44] transition-colors duration-200 hover:bg-[#C68A1E]"
                 >
-                  <span>Get the Book</span>
+                  <span>Payment being set up</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" />
                 </a>
 
                 <a
-                  href="#inside-the-book"
-                  onClick={scrollToChapters}
+                  href="/samples/answer-faster-stay-human-sample.pdf" target="_blank" rel="noreferrer"
                   className="editorial-link whitespace-nowrap font-sans text-[13px] font-medium text-[#0A1F44] transition-opacity hover:opacity-80"
                 >
-                  <span>Read a free chapter</span>
+                  <span>Read the free sample</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
                 </a>
               </div>
@@ -229,6 +228,14 @@ export const BookPage: React.FC<BookPageProps> = ({ onBackHome, onOpenCatalog, o
         </div>
       </section>
 
+      <section className="mx-auto max-w-[900px] px-5 pb-4 sm:px-8">
+        <div className="border-t border-[#0A1F44]/12 pt-8 font-sans text-[14px] leading-[1.7] text-[#0A1F44]/78">
+          <h2 className="font-serif text-[28px] text-[#0A1F44]">About the author</h2>
+          <p className="mt-3">Mohamed Issaoui is an AI-powered full-stack developer who builds practical software for small businesses, including customer-messaging and order-confirmation systems. He also creates practical content that simplifies artificial intelligence and programming for non-specialists.</p>
+          <p className="mt-3">He writes guides for owners who want the speed of AI without losing the human judgment their customers trust. This book was generated with artificial intelligence and edited and approved by the author.</p>
+          <p className="mt-3 font-medium text-[#0A1F44]">Disclosure: this book was generated with artificial intelligence and edited and approved by Mohamed Issaoui. Payment is being set up; no payment is taken yet.</p>
+        </div>
+      </section>
       {/* Section 6: Inside the Book (6 Chapters in 2 Columns) */}
       <section
         id="inside-the-book"
@@ -353,11 +360,10 @@ export const BookPage: React.FC<BookPageProps> = ({ onBackHome, onOpenCatalog, o
 
                   <div className="flex flex-wrap items-center gap-5">
                     <a
-                      href="#inside-the-book"
-                      onClick={scrollToChapters}
+                      href="/samples/answer-faster-stay-human-sample.pdf" target="_blank" rel="noreferrer"
                       className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-[#FAF6EE]/35 px-5 py-2.5 font-sans text-[12.5px] font-medium text-[#FAF6EE] transition-colors hover:border-[#FAF6EE] hover:bg-[#FAF6EE]/10"
                     >
-                      <span>Read a free chapter</span>
+                      <span>Read the free sample</span>
                       <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
                     </a>
 
@@ -366,7 +372,7 @@ export const BookPage: React.FC<BookPageProps> = ({ onBackHome, onOpenCatalog, o
                       onClick={(e) => e.preventDefault()}
                       className="editorial-link whitespace-nowrap font-sans text-[12.5px] font-medium text-[#FAF6EE] transition-opacity hover:opacity-80"
                     >
-                      <span>Or get the full book — {book.price}</span>
+                      <span>Launch price {book.price} · payment being set up</span>
                       <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
                     </a>
                   </div>
