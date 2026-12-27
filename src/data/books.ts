@@ -1,3 +1,5 @@
+import { ANSWER_FASTER_COVER, PRICED_TO_BE_CHOSEN_COVER } from './covers';
+
 export type BookId =
   | 'answer-faster-stay-human'
   | 'priced-to-be-chosen'
@@ -89,7 +91,7 @@ export const FEATURED_BOOK: BookDetail = {
   href: '#/books/answer-faster-stay-human',
   status: 'available',
   statusLabel: 'First real release · Payment being set up',
-  coverImage: '/covers/answer-faster-stay-human.png',
+  coverImage: ANSWER_FASTER_COVER,
   keywords: ['customer service','ai automation','small business','whatsapp','inbox','templates'],
   specs: [
     { label: 'PAGES', value: '167 pages', icon: 'pages' },
@@ -153,7 +155,7 @@ export const CATALOG_BOOKS: CatalogBook[] = [
     href: '#/sample/priced-to-be-chosen',
     status: 'coming-soon',
     statusLabel: 'Coming soon · Free diagnostic sample',
-    coverImage: '/covers/priced-to-be-chosen.png',
+    coverImage: PRICED_TO_BE_CHOSEN_COVER,
     keywords: ['freelance','pricing','upwork','proposals','connects'],
   },
   {

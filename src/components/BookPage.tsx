@@ -12,6 +12,7 @@ import { BookPreviewStage, BookThumbnailTile, type BookPreviewMode } from './Boo
 import { CrosshairMark } from './BrandMark';
 import { HeroOrbitBg, PhilosophyOrbitBg } from './OrbitMotifs';
 import { Reveal } from './Reveal';
+import { openEmbeddedPdf } from './openSample';
 
 interface BookPageProps {
   onBackHome: () => void;
@@ -182,7 +183,7 @@ export const BookPage: React.FC<BookPageProps> = ({ onBackHome, onOpenCatalog, o
                 </a>
 
                 <a
-                  href="/samples/answer-faster-stay-human-sample.pdf" target="_blank" rel="noreferrer"
+                  href="#" onClick={(e) => { e.preventDefault(); void openEmbeddedPdf('answer-faster'); }}
                   className="editorial-link whitespace-nowrap font-sans text-[13px] font-medium text-[#0A1F44] transition-opacity hover:opacity-80"
                 >
                   <span>Read the free sample</span>
@@ -360,7 +361,7 @@ export const BookPage: React.FC<BookPageProps> = ({ onBackHome, onOpenCatalog, o
 
                   <div className="flex flex-wrap items-center gap-5">
                     <a
-                      href="/samples/answer-faster-stay-human-sample.pdf" target="_blank" rel="noreferrer"
+                      href="#" onClick={(e) => { e.preventDefault(); void openEmbeddedPdf('answer-faster'); }}
                       className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-[#FAF6EE]/35 px-5 py-2.5 font-sans text-[12.5px] font-medium text-[#FAF6EE] transition-colors hover:border-[#FAF6EE] hover:bg-[#FAF6EE]/10"
                     >
                       <span>Read the free sample</span>

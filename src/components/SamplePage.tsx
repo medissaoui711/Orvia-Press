@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { BookCoverArt } from './BookCoverArt';
+import { openEmbeddedPdf } from './openSample';
 
 export const SamplePage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -43,7 +44,7 @@ export const SamplePage: React.FC = () => {
             Disclosure: the sample was generated with artificial intelligence and edited and approved by Mohamed Issaoui.
             No promise of hiring or income.
           </p>
-          <a href="/samples/priced-to-be-chosen-diagnostic.pdf" target="_blank" rel="noreferrer" className="mt-6 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#D99A26] px-7 py-3 font-sans text-[13px] font-medium text-[#0A1F44]">
+          <a href="#" onClick={(e) => { e.preventDefault(); void openEmbeddedPdf('priced-diagnostic'); }} className="mt-6 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#D99A26] px-7 py-3 font-sans text-[13px] font-medium text-[#0A1F44]">
             <span>Read the free diagnostic</span><ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import type { BookId } from '../data/books';
+import { ANSWER_FASTER_COVER, PRICED_TO_BE_CHOSEN_COVER } from '../data/covers';
 
 interface BookCoverArtProps {
   bookId: BookId;
@@ -123,8 +124,8 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({
           />
 
           {/* Individual Cover Compositions */}
-          {bookId === 'answer-faster-stay-human' && (<img src="/covers/answer-faster-stay-human.png" alt="Answer Faster, Stay Human cover" className="h-full w-full object-contain" />)}
-          {bookId === 'priced-to-be-chosen' && (<img src="/covers/priced-to-be-chosen.png" alt="Priced to Be Chosen cover" className="h-full w-full object-contain" />)}
+          {bookId === 'answer-faster-stay-human' && (<img src={ANSWER_FASTER_COVER} alt="Answer Faster, Stay Human cover" className="h-full w-full object-contain" />)}
+          {bookId === 'priced-to-be-chosen' && (<img src={PRICED_TO_BE_CHOSEN_COVER} alt="Priced to Be Chosen cover" className="h-full w-full object-contain" />)}
           {bookId === 'deep-focus-os' && <DeepFocusCover compact={isCatalog} />}
           {bookId === 'the-solo-founder' && <SoloFounderCover compact={isCatalog} />}
           {bookId === 'prompt-to-profit' && <PromptToProfitCover compact={isCatalog} />}

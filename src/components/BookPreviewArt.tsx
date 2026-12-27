@@ -1,6 +1,7 @@
 import React from 'react';
 import { BookCoverArt } from './BookCoverArt';
 import { BrandMark } from './BrandMark';
+import { ANSWER_FASTER_COVER } from '../data/covers';
 
 export type BookPreviewMode = 'cover' | 'spread' | 'back';
 
@@ -238,7 +239,7 @@ export const BookThumbnailTile: React.FC<ThumbnailTileProps> = ({
               className="uppercase leading-[0.86] tracking-[-0.02em]"
               style={{ fontFamily: 'var(--font-cover)' }}
             >
-              <img src="/covers/answer-faster-stay-human.png" alt="" className="h-full w-full object-contain" />
+              <img src={ANSWER_FASTER_COVER} alt="" className="h-full w-full object-contain" />
             </div>
             <svg
               aria-hidden="true"
