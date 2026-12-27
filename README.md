@@ -72,7 +72,8 @@ docs/
     ├── 05-about-report.md
     ├── 06-review-report.md
     ├── 07-readme-report.md
-    └── 08-transition-first-release-report.md
+    ├── 08-transition-first-release-report.md
+    └── 09-hero-book-3d-report.md
 ```
 
 Note: the design screenshots under `docs/design/` predate the first real release and show the earlier design phase; the live site and the "Current status" section above are the source of truth for what is published today.

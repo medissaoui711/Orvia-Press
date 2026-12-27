@@ -37,20 +37,16 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({
     : 'rotateY(14deg) rotateX(2deg)';
 
   const coverBg = isNavy
-    ? 'bg-[#0A1F44]'
+    ? 'bg-[#14150D]'
     : isSage
-      ? 'bg-[#C4CEC0]'
-      : bookId === 'designing-your-life'
-        ? 'bg-[#F3EDE0]'
-        : 'bg-[#F7F3EA]';
+      ? 'bg-[#163B33]'
+      : 'bg-[#F2ECDE]';
 
   const spineColor = isNavy
-    ? 'bg-[#061530]'
+    ? 'bg-[#14150D]'
     : isSage
-      ? 'bg-[#9EA99A]'
-      : bookId === 'designing-your-life'
-        ? 'bg-[#DDD3C0]'
-        : 'bg-[#DED6C6]';
+      ? 'bg-[#163B33]'
+      : 'bg-[#163B33]';
 
   const spineWidth = isHero ? '26px' : isCatalog ? '14px' : '18px';
   const pageWidth = isHero ? '20px' : isCatalog ? '12px' : '14px';
@@ -61,7 +57,7 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({
       {/* Soft natural studio contact shadow */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-[-10px] left-1/2 -translate-x-1/2 rounded-full bg-[#0A1F44]/16 blur-[12px] ${
+        className={`pointer-events-none absolute bottom-[-10px] left-1/2 -translate-x-1/2 rounded-full bg-[#14150D]/18 blur-[12px] ${
           isHero ? 'h-[18px] w-[76%]' : 'h-[12px] w-[78%]'
         }`}
       />
@@ -79,26 +75,26 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({
             backfaceVisibility: 'hidden',
           }}
         >
-          <div className="h-full w-full bg-gradient-to-r from-[#0A1F44]/20 via-transparent to-[#0A1F44]/12" />
+          <div className="h-full w-full bg-gradient-to-r from-[#14150D]/28 via-transparent to-[#14150D]/14" />
         </div>
 
         {/* Page block edge (hinged at right edge, swinging back into -Z) */}
         <div
           aria-hidden="true"
-          className="absolute inset-y-[2px] right-0 origin-right bg-[#EFE9DC]"
+          className="absolute inset-y-[2px] right-0 origin-right bg-[#F2ECDE]"
           style={{
             width: pageWidth,
             transform: 'rotateY(-90deg)',
             backfaceVisibility: 'hidden',
             backgroundImage:
-              'repeating-linear-gradient(to right, rgba(10,31,68,0.08) 0px, rgba(10,31,68,0.08) 1px, transparent 1px, transparent 2px)',
+              'repeating-linear-gradient(to right, rgba(20,21,13,0.10) 0px, rgba(20,21,13,0.10) 1px, transparent 1px, transparent 2px)',
           }}
         />
 
         {/* Top page edge */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-[2px] top-0 origin-top bg-[#F6F1E6]"
+          className="absolute inset-x-[2px] top-0 origin-top bg-[#F2ECDE]"
           style={{
             height: topHeight,
             transform: 'rotateX(-90deg)',
@@ -109,7 +105,7 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({
         {/* Solid opaque front cover face */}
         <div
           className={`relative h-full w-full overflow-hidden rounded-[2px] ${coverBg} ${
-            isNavy ? 'border border-[#FAF6EE]/10' : 'border border-[#0A1F44]/12'
+            isNavy || isSage ? 'border border-[#F2ECDE]/12' : 'border border-[#14150D]/14'
           }`}
           style={{ backfaceVisibility: 'hidden', transform: 'translateZ(0.5px)' }}
         >
@@ -117,9 +113,9 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-y-0 left-0 w-[9px] ${
-              isNavy
-                ? 'bg-gradient-to-r from-black/30 via-white/5 to-transparent'
-                : 'bg-gradient-to-r from-[#0A1F44]/10 via-white/40 to-transparent'
+              isNavy || isSage
+                ? 'bg-gradient-to-r from-[#14150D]/30 via-[#F2ECDE]/10 to-transparent'
+                : 'bg-gradient-to-r from-[#14150D]/10 via-[#F2ECDE]/35 to-transparent'
             }`}
           />
 
@@ -143,7 +139,7 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({
 };
 
 const DeepFocusCover: React.FC<{ compact?: boolean }> = ({ compact = false }) => (
-  <div className="relative flex h-full w-full flex-col justify-between p-[11%] text-[#0A1F44]">
+  <div className="relative flex h-full w-full flex-col justify-between p-[11%] text-[#14150D]">
     {/* Subtle concentric orbital motif strictly in the clear right area, well above subtitle & list */}
     <svg
       aria-hidden="true"
@@ -158,24 +154,24 @@ const DeepFocusCover: React.FC<{ compact?: boolean }> = ({ compact = false }) =>
       </defs>
 
       <g clipPath={`url(#${compact ? 'deep-focus-rings-clip-sm' : 'deep-focus-rings-clip'})`}>
-        <circle cx="222" cy="150" r="88" stroke="#0A1F44" strokeOpacity="0.06" strokeWidth="0.5" />
-        <circle cx="222" cy="150" r="66" stroke="#0A1F44" strokeOpacity="0.07" strokeWidth="0.5" />
-        <circle cx="222" cy="150" r="46" stroke="#183F80" strokeOpacity="0.1" strokeWidth="0.55" />
-        <circle cx="222" cy="150" r="28" stroke="#183F80" strokeOpacity="0.12" strokeWidth="0.55" />
-        <line x1="222" y1="54" x2="222" y2="236" stroke="#0A1F44" strokeOpacity="0.05" strokeWidth="0.45" />
-        <line x1="150" y1="150" x2="280" y2="150" stroke="#0A1F44" strokeOpacity="0.05" strokeWidth="0.45" />
+        <circle cx="222" cy="150" r="88" stroke="#14150D" strokeOpacity="0.06" strokeWidth="0.5" />
+        <circle cx="222" cy="150" r="66" stroke="#14150D" strokeOpacity="0.07" strokeWidth="0.5" />
+        <circle cx="222" cy="150" r="46" stroke="#163B33" strokeOpacity="0.1" strokeWidth="0.55" />
+        <circle cx="222" cy="150" r="28" stroke="#163B33" strokeOpacity="0.12" strokeWidth="0.55" />
+        <line x1="222" y1="54" x2="222" y2="236" stroke="#14150D" strokeOpacity="0.05" strokeWidth="0.45" />
+        <line x1="150" y1="150" x2="280" y2="150" stroke="#14150D" strokeOpacity="0.05" strokeWidth="0.45" />
         <ellipse
           cx="222"
           cy="150"
           rx="74"
           ry="24"
           transform="rotate(-24 222 150)"
-          stroke="#0A1F44"
+          stroke="#14150D"
           strokeOpacity="0.11"
           strokeWidth="0.55"
         />
-        <circle cx="222" cy="150" r="1.4" fill="#0A1F44" fillOpacity="0.38" />
-        <circle cx="254" cy="121" r="2.6" fill="#D99A26" />
+        <circle cx="222" cy="150" r="1.4" fill="#14150D" fillOpacity="0.38" />
+        <circle cx="254" cy="121" r="2.6" fill="#FF4A10" />
       </g>
     </svg>
 
@@ -185,7 +181,7 @@ const DeepFocusCover: React.FC<{ compact?: boolean }> = ({ compact = false }) =>
       style={{ fontFamily: 'var(--font-cover)' }}
     >
       <span
-        className={`font-extrabold text-[#0A1F44] ${
+        className={`font-extrabold text-[#14150D] ${
           compact
             ? 'text-[24px] sm:text-[33px] lg:text-[38px]'
             : 'text-[48px] sm:text-[56px] lg:text-[62px]'
@@ -194,7 +190,7 @@ const DeepFocusCover: React.FC<{ compact?: boolean }> = ({ compact = false }) =>
         DEEP
       </span>
       <span
-        className={`font-extrabold text-[#0A1F44] ${
+        className={`font-extrabold text-[#14150D] ${
           compact
             ? 'text-[24px] sm:text-[33px] lg:text-[38px]'
             : 'text-[48px] sm:text-[56px] lg:text-[62px]'
@@ -203,7 +199,7 @@ const DeepFocusCover: React.FC<{ compact?: boolean }> = ({ compact = false }) =>
         FOCUS
       </span>
       <span
-        className={`font-extrabold text-[#163F88] ${
+        className={`font-extrabold text-[#163B33] ${
           compact
             ? 'text-[24px] sm:text-[33px] lg:text-[38px]'
             : 'text-[48px] sm:text-[56px] lg:text-[62px]'
@@ -216,7 +212,7 @@ const DeepFocusCover: React.FC<{ compact?: boolean }> = ({ compact = false }) =>
     {/* Bottom subtitle & editorial index */}
     <div className={`relative z-10 mt-auto flex flex-col ${compact ? 'gap-2 pt-2' : 'gap-5 pt-4'}`}>
       <p
-        className={`font-sans font-medium leading-[1.35] text-[#0A1F44]/80 ${
+        className={`font-sans font-medium leading-[1.35] text-[#14150D]/80 ${
           compact ? 'text-[5.5px] sm:text-[7px]' : 'text-[10px] sm:text-[11px]'
         }`}
       >
@@ -225,7 +221,7 @@ const DeepFocusCover: React.FC<{ compact?: boolean }> = ({ compact = false }) =>
         in a Distracted World
       </p>
       <div
-        className={`flex flex-col border-t border-[#0A1F44]/15 font-sans uppercase tracking-[0.2em] text-[#0A1F44]/65 ${
+        className={`flex flex-col border-t border-[#14150D]/15 font-sans uppercase tracking-[0.2em] text-[#14150D]/65 ${
           compact
             ? 'gap-0.5 pt-1 text-[3.8px] sm:text-[4.8px]'
             : 'gap-1 pt-2.5 text-[6.5px] sm:text-[7px]'
@@ -240,17 +236,17 @@ const DeepFocusCover: React.FC<{ compact?: boolean }> = ({ compact = false }) =>
 );
 
 const SoloFounderCover: React.FC<{ compact?: boolean }> = ({ compact = false }) => (
-  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden px-[12%] pt-[16%] pb-0 text-center text-[#0A1F44]">
+  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden px-[12%] pt-[16%] pb-0 text-center text-[#14150D]">
     <div className="relative z-10 flex flex-col items-center">
       <span
-        className={`mb-1 font-sans font-medium uppercase tracking-[0.26em] text-[#0A1F44]/70 ${
+        className={`mb-1 font-sans font-medium uppercase tracking-[0.26em] text-[#14150D]/70 ${
           compact ? 'text-[6px] sm:text-[7.5px]' : 'text-[8px] sm:text-[9px]'
         }`}
       >
         THE
       </span>
       <span
-        className={`font-serif font-medium uppercase leading-[0.98] tracking-[0.04em] text-[#0A1F44] ${
+        className={`font-serif font-medium uppercase leading-[0.98] tracking-[0.04em] text-[#14150D] ${
           compact ? 'text-[17px] sm:text-[23px] lg:text-[26px]' : 'text-[26px] sm:text-[29px]'
         }`}
       >
@@ -267,19 +263,19 @@ const SoloFounderCover: React.FC<{ compact?: boolean }> = ({ compact = false }) 
       className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] w-full"
       fill="none"
     >
-      <circle cx="118" cy="140" r="82" stroke="#0A1F44" strokeOpacity="0.88" strokeWidth="1.2" />
-      <circle cx="118" cy="140" r="76" stroke="#0A1F44" strokeOpacity="0.65" strokeWidth="0.9" />
-      <circle cx="118" cy="140" r="70" stroke="#0A1F44" strokeOpacity="0.48" strokeWidth="0.85" />
-      <circle cx="118" cy="140" r="64" stroke="#0A1F44" strokeOpacity="0.34" strokeWidth="0.8" />
-      <circle cx="118" cy="140" r="58" stroke="#0A1F44" strokeOpacity="0.22" strokeWidth="0.75" />
-      <circle cx="118" cy="140" r="52" stroke="#0A1F44" strokeOpacity="0.14" strokeWidth="0.7" />
+      <circle cx="118" cy="140" r="82" stroke="#14150D" strokeOpacity="0.88" strokeWidth="1.2" />
+      <circle cx="118" cy="140" r="76" stroke="#14150D" strokeOpacity="0.65" strokeWidth="0.9" />
+      <circle cx="118" cy="140" r="70" stroke="#14150D" strokeOpacity="0.48" strokeWidth="0.85" />
+      <circle cx="118" cy="140" r="64" stroke="#14150D" strokeOpacity="0.34" strokeWidth="0.8" />
+      <circle cx="118" cy="140" r="58" stroke="#14150D" strokeOpacity="0.22" strokeWidth="0.75" />
+      <circle cx="118" cy="140" r="52" stroke="#14150D" strokeOpacity="0.14" strokeWidth="0.7" />
       <ellipse
         cx="95"
         cy="132"
         rx="98"
         ry="52"
         transform="rotate(-22 95 132)"
-        stroke="#0A1F44"
+        stroke="#14150D"
         strokeOpacity="0.28"
         strokeWidth="0.8"
       />
@@ -288,7 +284,7 @@ const SoloFounderCover: React.FC<{ compact?: boolean }> = ({ compact = false }) 
 );
 
 const PromptToProfitCover: React.FC<{ compact?: boolean }> = ({ compact = false }) => (
-  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden px-[12%] py-[18%] text-left text-[#FAF6EE]">
+  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden px-[12%] py-[18%] text-left text-[#F2ECDE]">
     {/* Gold sweeping top ellipse + tiny dot */}
     <svg
       aria-hidden="true"
@@ -302,7 +298,7 @@ const PromptToProfitCover: React.FC<{ compact?: boolean }> = ({ compact = false 
         rx="74"
         ry="22"
         transform="rotate(-22 96 66)"
-        stroke="#D99A26"
+        stroke="#D6E44A"
         strokeOpacity="0.65"
         strokeWidth="0.85"
       />
@@ -312,16 +308,16 @@ const PromptToProfitCover: React.FC<{ compact?: boolean }> = ({ compact = false 
         rx="68"
         ry="18"
         transform="rotate(-18 104 72)"
-        stroke="#FAF6EE"
+        stroke="#F2ECDE"
         strokeOpacity="0.14"
         strokeWidth="0.7"
       />
-      <circle cx="148" cy="40" r="2.6" fill="#D99A26" />
+      <circle cx="148" cy="40" r="2.6" fill="#FF4A10" />
     </svg>
 
     <div className="relative z-10 mt-auto mb-auto pt-4">
       <div
-        className={`font-serif font-normal uppercase leading-[1.08] tracking-[0.04em] text-[#FAF6EE] ${
+        className={`font-serif font-normal uppercase leading-[1.08] tracking-[0.04em] text-[#F2ECDE] ${
           compact ? 'text-[14px] sm:text-[19px] lg:text-[21px]' : 'text-[22px] sm:text-[25px]'
         }`}
       >
@@ -333,7 +329,7 @@ const PromptToProfitCover: React.FC<{ compact?: boolean }> = ({ compact = false 
 
     <div className="relative z-10">
       <span
-        className={`block font-sans uppercase leading-[1.45] tracking-[0.2em] text-[#FAF6EE]/68 ${
+        className={`block font-sans uppercase leading-[1.45] tracking-[0.2em] text-[#F2ECDE]/68 ${
           compact ? 'text-[4.8px] sm:text-[6.2px]' : 'text-[6.8px] sm:text-[7.5px]'
         }`}
       >
@@ -346,7 +342,7 @@ const PromptToProfitCover: React.FC<{ compact?: boolean }> = ({ compact = false 
 );
 
 const MoneyRewiredCover: React.FC<{ compact?: boolean }> = ({ compact = false }) => (
-  <div className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden px-[11%] py-[18%] text-center text-[#0A1F44]">
+  <div className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden px-[11%] py-[18%] text-center text-[#F2ECDE]">
     {/* Delicate orbital line curves across calm sage green cover */}
     <svg
       aria-hidden="true"
@@ -354,15 +350,15 @@ const MoneyRewiredCover: React.FC<{ compact?: boolean }> = ({ compact = false })
       className="pointer-events-none absolute inset-0 h-full w-full"
       fill="none"
     >
-      <circle cx="110" cy="186" r="102" stroke="#0A1F44" strokeOpacity="0.12" strokeWidth="0.75" />
+      <circle cx="110" cy="186" r="102" stroke="#F2ECDE" strokeOpacity="0.14" strokeWidth="0.75" />
       <ellipse
         cx="96"
         cy="176"
         rx="124"
         ry="38"
         transform="rotate(-24 96 176)"
-        stroke="#0A1F44"
-        strokeOpacity="0.16"
+        stroke="#F2ECDE"
+        strokeOpacity="0.2"
         strokeWidth="0.8"
       />
       <ellipse
@@ -371,28 +367,28 @@ const MoneyRewiredCover: React.FC<{ compact?: boolean }> = ({ compact = false })
         rx="112"
         ry="30"
         transform="rotate(20 104 184)"
-        stroke="#D99A26"
-        strokeOpacity="0.45"
+        stroke="#D6E44A"
+        strokeOpacity="0.52"
         strokeWidth="0.8"
       />
-      <circle cx="164" cy="148" r="2.8" fill="#D99A26" />
+      <circle cx="164" cy="148" r="2.8" fill="#FF4A10" />
     </svg>
 
     <div className="relative z-10 mt-2 flex flex-col items-center">
       <span
-        className={`font-serif font-medium uppercase leading-[1.02] tracking-[0.04em] text-[#0A1F44] ${
+        className={`font-serif font-medium uppercase leading-[1.02] tracking-[0.04em] text-[#F2ECDE] ${
           compact ? 'text-[15px] sm:text-[21px] lg:text-[23px]' : 'text-[23px] sm:text-[26px]'
         }`}
       >
         MONEY
         <br />
-        <em className="font-normal italic tracking-[0.02em]">REWIRED</em>
+        <em className="font-normal italic tracking-[0.02em] text-[#D6E44A]">REWIRED</em>
       </span>
     </div>
 
     <div className="relative z-10 pb-1">
       <span
-        className={`block font-sans uppercase leading-[1.48] tracking-[0.18em] text-[#0A1F44]/72 ${
+        className={`block font-sans uppercase leading-[1.48] tracking-[0.18em] text-[#F2ECDE]/76 ${
           compact ? 'text-[4.6px] sm:text-[5.8px]' : 'text-[6.5px] sm:text-[7.2px]'
         }`}
       >
@@ -405,7 +401,7 @@ const MoneyRewiredCover: React.FC<{ compact?: boolean }> = ({ compact = false })
 );
 
 const AutomatedFreelancerCover: React.FC<{ compact?: boolean }> = ({ compact = false }) => (
-  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden px-[12%] py-[16%] text-left text-[#0A1F44]">
+  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden px-[12%] py-[16%] text-left text-[#14150D]">
     {/* Flowing orbital curves across lower-right ivory cover */}
     <svg
       aria-hidden="true"
@@ -413,14 +409,14 @@ const AutomatedFreelancerCover: React.FC<{ compact?: boolean }> = ({ compact = f
       className="pointer-events-none absolute inset-0 h-full w-full"
       fill="none"
     >
-      <circle cx="144" cy="192" r="96" stroke="#0A1F44" strokeOpacity="0.14" strokeWidth="0.75" />
+      <circle cx="144" cy="192" r="96" stroke="#14150D" strokeOpacity="0.14" strokeWidth="0.75" />
       <ellipse
         cx="118"
         cy="184"
         rx="116"
         ry="42"
         transform="rotate(-28 118 184)"
-        stroke="#0A1F44"
+        stroke="#14150D"
         strokeOpacity="0.18"
         strokeWidth="0.8"
       />
@@ -430,23 +426,23 @@ const AutomatedFreelancerCover: React.FC<{ compact?: boolean }> = ({ compact = f
         rx="102"
         ry="28"
         transform="rotate(-14 116 192)"
-        stroke="#D99A26"
+        stroke="#FF4A10"
         strokeOpacity="0.48"
         strokeWidth="0.8"
       />
-      <circle cx="152" cy="158" r="2.6" fill="#D99A26" />
+      <circle cx="152" cy="158" r="2.6" fill="#FF4A10" />
     </svg>
 
     <div className="relative z-10 flex flex-col">
       <span
-        className={`mb-1 font-sans uppercase tracking-[0.22em] text-[#0A1F44]/68 ${
+        className={`mb-1 font-sans uppercase tracking-[0.22em] text-[#14150D]/68 ${
           compact ? 'text-[5.5px] sm:text-[6.8px]' : 'text-[7.5px] sm:text-[8.5px]'
         }`}
       >
         THE
       </span>
       <span
-        className={`font-serif font-medium uppercase leading-[1.04] tracking-[0.02em] text-[#0A1F44] ${
+        className={`font-serif font-medium uppercase leading-[1.04] tracking-[0.02em] text-[#14150D] ${
           compact ? 'text-[12.5px] sm:text-[17px] lg:text-[18.5px]' : 'text-[19px] sm:text-[21px]'
         }`}
       >
@@ -458,7 +454,7 @@ const AutomatedFreelancerCover: React.FC<{ compact?: boolean }> = ({ compact = f
 
     <div className="relative z-10 pb-1">
       <span
-        className={`block font-sans uppercase leading-[1.45] tracking-[0.18em] text-[#0A1F44]/72 ${
+        className={`block font-sans uppercase leading-[1.45] tracking-[0.18em] text-[#14150D]/72 ${
           compact ? 'text-[4.6px] sm:text-[5.8px]' : 'text-[6.5px] sm:text-[7px]'
         }`}
       >
@@ -471,7 +467,7 @@ const AutomatedFreelancerCover: React.FC<{ compact?: boolean }> = ({ compact = f
 );
 
 const QuietMorningCover: React.FC<{ compact?: boolean }> = ({ compact = false }) => (
-  <div className="relative flex h-full w-full flex-col items-center justify-center px-[11%] text-center text-[#FAF6EE]">
+  <div className="relative flex h-full w-full flex-col items-center justify-center px-[11%] text-center text-[#F2ECDE]">
     <svg
       aria-hidden="true"
       viewBox="0 0 200 280"
@@ -484,7 +480,7 @@ const QuietMorningCover: React.FC<{ compact?: boolean }> = ({ compact = false })
         rx="82"
         ry="24"
         transform="rotate(-28 102 134)"
-        stroke="#D99A26"
+        stroke="#D6E44A"
         strokeOpacity="0.72"
         strokeWidth="0.95"
       />
@@ -494,30 +490,30 @@ const QuietMorningCover: React.FC<{ compact?: boolean }> = ({ compact = false })
         rx="74"
         ry="18"
         transform="rotate(-22 102 138)"
-        stroke="#FAF6EE"
+        stroke="#F2ECDE"
         strokeOpacity="0.14"
         strokeWidth="0.7"
       />
-      <circle cx="148" cy="84" r="3" fill="#D99A26" />
+      <circle cx="148" cy="84" r="3" fill="#FF4A10" />
     </svg>
 
     <div className="relative z-10 flex flex-col items-center -mt-3">
       <span
-        className={`font-serif font-normal italic leading-[0.95] text-[#FAF6EE] ${
+        className={`font-serif font-normal italic leading-[0.95] text-[#F2ECDE] ${
           compact ? 'text-[21px] sm:text-[28px] lg:text-[31px]' : 'text-[32px] sm:text-[36px]'
         }`}
       >
         Quiet
       </span>
       <span
-        className={`mt-1 font-sans font-medium uppercase tracking-[0.22em] text-[#FAF6EE]/92 ${
+        className={`mt-1 font-sans font-medium uppercase tracking-[0.22em] text-[#F2ECDE]/92 ${
           compact ? 'text-[8.5px] sm:text-[11.5px] lg:text-[12.5px]' : 'text-[13px] sm:text-[14.5px]'
         }`}
       >
         MORNING
       </span>
       <span
-        className={`mt-2 font-sans uppercase tracking-[0.34em] text-[#FAF6EE]/62 ${
+        className={`mt-2 font-sans uppercase tracking-[0.34em] text-[#F2ECDE]/62 ${
           compact ? 'text-[5px] sm:text-[6.5px]' : 'text-[7.5px]'
         }`}
       >
@@ -528,21 +524,21 @@ const QuietMorningCover: React.FC<{ compact?: boolean }> = ({ compact = false })
 );
 
 const DesigningLifeCover: React.FC = () => (
-  <div className="relative flex h-full w-full flex-col items-center justify-center px-[10%] text-center text-[#0A1F44]">
+  <div className="relative flex h-full w-full flex-col items-center justify-center px-[10%] text-center text-[#14150D]">
     <svg
       aria-hidden="true"
       viewBox="0 0 200 280"
       className="pointer-events-none absolute inset-0 h-full w-full"
       fill="none"
     >
-      <circle cx="100" cy="140" r="96" stroke="#0A1F44" strokeOpacity="0.16" strokeWidth="0.75" />
+      <circle cx="100" cy="140" r="96" stroke="#14150D" strokeOpacity="0.16" strokeWidth="0.75" />
       <ellipse
         cx="100"
         cy="132"
         rx="125"
         ry="44"
         transform="rotate(-32 100 132)"
-        stroke="#0A1F44"
+        stroke="#14150D"
         strokeOpacity="0.2"
         strokeWidth="0.8"
       />
@@ -552,23 +548,23 @@ const DesigningLifeCover: React.FC = () => (
         rx="120"
         ry="40"
         transform="rotate(28 104 148)"
-        stroke="#D99A26"
+        stroke="#FF4A10"
         strokeOpacity="0.38"
         strokeWidth="0.8"
       />
-      <path d="M18 0C68 85 118 195 168 280" stroke="#0A1F44" strokeOpacity="0.14" strokeWidth="0.75" />
-      <path d="M188 22C132 95 72 178 12 260" stroke="#0A1F44" strokeOpacity="0.14" strokeWidth="0.75" />
-      <circle cx="122" cy="88" r="2.8" fill="#D99A26" />
-      <circle cx="62" cy="196" r="2" fill="#0A1F44" fillOpacity="0.35" />
+      <path d="M18 0C68 85 118 195 168 280" stroke="#14150D" strokeOpacity="0.14" strokeWidth="0.75" />
+      <path d="M188 22C132 95 72 178 12 260" stroke="#14150D" strokeOpacity="0.14" strokeWidth="0.75" />
+      <circle cx="122" cy="88" r="2.8" fill="#FF4A10" />
+      <circle cx="62" cy="196" r="2" fill="#14150D" fillOpacity="0.35" />
     </svg>
 
     <div className="relative z-10 flex flex-col items-center">
-      <span className="font-serif text-[25px] sm:text-[28px] font-medium italic leading-[1.05] text-[#0A1F44]">
+      <span className="font-serif text-[25px] sm:text-[28px] font-medium italic leading-[1.05] text-[#14150D]">
         Designing
         <br />
         Your Life
       </span>
-      <span className="mt-3 max-w-[120px] font-sans text-[6.5px] font-medium uppercase leading-[1.45] tracking-[0.18em] text-[#0A1F44]/68">
+      <span className="mt-3 max-w-[120px] font-sans text-[6.5px] font-medium uppercase leading-[1.45] tracking-[0.18em] text-[#14150D]/68">
         A WORKBOOK FOR
         <br />
         INTENTIONAL LIVING
@@ -578,7 +574,7 @@ const DesigningLifeCover: React.FC = () => (
 );
 
 const SystemsWorkbookCover: React.FC<{ compact?: boolean }> = ({ compact = false }) => (
-  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden px-[12%] py-[16%] text-left text-[#0A1F44]">
+  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden px-[12%] py-[16%] text-left text-[#14150D]">
     {/* Delicate orbital rings strictly in the lower half below the title */}
     <svg
       aria-hidden="true"
@@ -586,14 +582,14 @@ const SystemsWorkbookCover: React.FC<{ compact?: boolean }> = ({ compact = false
       className="pointer-events-none absolute inset-0 h-full w-full"
       fill="none"
     >
-      <circle cx="116" cy="204" r="76" stroke="#0A1F44" strokeOpacity="0.1" strokeWidth="0.7" />
+      <circle cx="116" cy="204" r="76" stroke="#14150D" strokeOpacity="0.1" strokeWidth="0.7" />
       <ellipse
         cx="106"
         cy="198"
         rx="102"
         ry="34"
         transform="rotate(-24 106 198)"
-        stroke="#0A1F44"
+        stroke="#14150D"
         strokeOpacity="0.14"
         strokeWidth="0.75"
       />
@@ -603,31 +599,31 @@ const SystemsWorkbookCover: React.FC<{ compact?: boolean }> = ({ compact = false
         rx="88"
         ry="26"
         transform="rotate(14 108 206)"
-        stroke="#D99A26"
+        stroke="#FF4A10"
         strokeOpacity="0.4"
         strokeWidth="0.75"
       />
-      <circle cx="114" cy="202" r="14" stroke="#0A1F44" strokeOpacity="0.34" strokeWidth="0.9" />
-      <circle cx="146" cy="176" r="2.6" fill="#D99A26" />
+      <circle cx="114" cy="202" r="14" stroke="#14150D" strokeOpacity="0.34" strokeWidth="0.9" />
+      <circle cx="146" cy="176" r="2.6" fill="#FF4A10" />
     </svg>
 
     <div className="relative z-10 flex flex-col">
       <span
-        className={`font-serif italic leading-none text-[#0A1F44]/78 ${
+        className={`font-serif italic leading-none text-[#14150D]/78 ${
           compact ? 'text-[10px] sm:text-[12px]' : 'text-[14px] sm:text-[16px]'
         }`}
       >
         The
       </span>
       <span
-        className={`mt-1 font-serif font-medium uppercase leading-[0.98] tracking-[0.04em] text-[#0A1F44] ${
+        className={`mt-1 font-serif font-medium uppercase leading-[0.98] tracking-[0.04em] text-[#14150D] ${
           compact ? 'text-[15px] sm:text-[20px] lg:text-[22px]' : 'text-[23px] sm:text-[26px]'
         }`}
       >
         SYSTEMS
       </span>
       <span
-        className={`mt-0.5 font-sans font-medium uppercase tracking-[0.16em] text-[#0A1F44]/85 ${
+        className={`mt-0.5 font-sans font-medium uppercase tracking-[0.16em] text-[#14150D]/85 ${
           compact ? 'text-[6.8px] sm:text-[9px] lg:text-[10px]' : 'text-[10.5px] sm:text-[12px]'
         }`}
       >

@@ -115,7 +115,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     heading: 'Explore',
     links: [
       { label: 'Books', href: '#/books' },
-      { label: 'Systems', href: '#principles' },
       { label: 'Library', href: '#/library' },
       { label: 'New Releases', href: '#books' },
     ],
@@ -125,17 +124,12 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'About', href: '#/about' },
       { label: 'Philosophy', href: '#philosophy' },
-      { label: 'Authors', href: '#' },
-      { label: 'Contact', href: '#' },
     ],
   },
   {
     heading: 'Support',
     links: [
-      { label: 'FAQ', href: '#' },
-      { label: 'Delivery', href: '#' },
-      { label: 'Licensing', href: '#' },
-      { label: 'Privacy', href: '#' },
+      { label: 'FAQ', href: '#/about' },
     ],
   },
 ];

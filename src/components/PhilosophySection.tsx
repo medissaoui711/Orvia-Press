@@ -8,7 +8,7 @@ export const PhilosophySection: React.FC = () => {
     <section
       id="philosophy"
       aria-labelledby="philosophy-heading"
-      className="relative overflow-hidden bg-[#0A1F44] text-[#FAF6EE]"
+      className="relative overflow-hidden bg-[#163B33] text-[#F2ECDE]"
     >
       {/* Large sweeping orbital motif on the right */}
       <div
@@ -23,28 +23,28 @@ export const PhilosophySection: React.FC = () => {
           {/* Left Editorial Column */}
           <Reveal className="lg:col-span-8">
             <div className="mb-7 flex items-center gap-3.5">
-              <span aria-hidden="true" className="h-[1px] w-7 bg-[#D99A26]" />
+              <span aria-hidden="true" className="h-[1px] w-7 bg-[#D6E44A]" />
               <h2
                 id="philosophy-heading"
-                className="font-sans text-[10.5px] font-medium uppercase tracking-[0.26em] text-[#FAF6EE]/78"
+                className="font-sans text-[10.5px] font-medium uppercase tracking-[0.26em] text-[#D6E44A]"
               >
                 OUR PHILOSOPHY
               </h2>
             </div>
 
-            <blockquote className="max-w-[19ch] font-serif text-[34px] font-normal leading-[1.12] tracking-[-0.01em] text-[#FAF6EE] sm:text-[46px] lg:text-[54px]">
+            <blockquote className="max-w-[19ch] font-serif text-[34px] font-normal leading-[1.12] tracking-[-0.01em] text-[#F2ECDE] sm:text-[46px] lg:text-[54px]">
               “We believe the most meaningful work is built by{' '}
-              <em className="italic">one person,</em> with intention.”
+              <em className="italic text-[#D6E44A]">one person,</em> with intention.”
             </blockquote>
 
-            <p className="mt-7 max-w-[52ch] font-sans text-[14px] leading-[1.72] text-[#FAF6EE]/78 sm:text-[15px]">
+            <p className="mt-7 max-w-[52ch] font-sans text-[14px] leading-[1.72] text-[#F2ECDE]/80 sm:text-[15px]">
               Orvia Press is an independent publishing house for the modern solo professional. We
               create books that are not just read, but lived with — systems for attention,
               independence, and calm ambition.
             </p>
 
             {/* Hairline divider + 3 pillars */}
-            <div className="mt-12 grid max-w-[540px] grid-cols-1 gap-6 border-t border-[#FAF6EE]/14 pt-7 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#FAF6EE]/14">
+            <div className="mt-12 grid max-w-[540px] grid-cols-1 gap-6 border-t border-[#F2ECDE]/16 pt-7 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#F2ECDE]/16">
               {PHILOSOPHY_PILLARS.map((pillar, index) => (
                 <div
                   key={pillar.label}
@@ -54,12 +54,12 @@ export const PhilosophySection: React.FC = () => {
                 >
                   <span
                     aria-hidden="true"
-                    className="h-[5px] w-[5px] rounded-full bg-[#D99A26]"
+                    className="h-[5px] w-[5px] rounded-full bg-[#D6E44A]"
                   />
-                  <span className="mt-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-[#FAF6EE]/88">
+                  <span className="mt-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-[#F2ECDE]/90">
                     {pillar.label}
                   </span>
-                  <span className="whitespace-pre-line font-sans text-[12px] leading-[1.5] text-[#FAF6EE]/68">
+                  <span className="whitespace-pre-line font-sans text-[12px] leading-[1.5] text-[#F2ECDE]/72">
                     {pillar.description}
                   </span>
                 </div>
@@ -72,12 +72,12 @@ export const PhilosophySection: React.FC = () => {
             delayMs={120}
             className="flex flex-col items-start lg:col-span-4 lg:items-end lg:pb-1 lg:text-right"
           >
-            <p className="font-sans text-[12px] leading-[1.55] text-[#FAF6EE]/75">
+            <p className="font-sans text-[12px] leading-[1.55] text-[#F2ECDE]/78">
               Independent publishing
               <br />
               for independent work.
             </p>
-            <p className="mt-4 font-sans text-[10px] font-medium uppercase tracking-[0.24em] text-[#FAF6EE]/62">
+            <p className="mt-4 font-sans text-[10px] font-medium uppercase tracking-[0.24em] text-[#D6E44A]">
               EST. 2026
             </p>
           </Reveal>

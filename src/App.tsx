@@ -191,7 +191,7 @@ export default function App() {
   const navbarActiveView = view === 'not-found' || view === 'sample' ? undefined : view;
 
   return (
-    <div className="min-h-screen bg-[#FAF6EE] text-[#0A1F44]">
+    <div className="min-h-screen bg-[#F2ECDE] text-[#14150D]">
       <Navbar activeView={navbarActiveView} onNavigate={handleNavigate} />
       <main>
         {view === 'book' && (
@@ -222,7 +222,7 @@ export default function App() {
             <svg
               aria-hidden="true"
               viewBox="0 0 96 96"
-              className="mb-8 h-20 w-20 text-[#0A1F44]"
+              className="mb-8 h-20 w-20 text-[#14150D]"
               fill="none"
             >
               <circle cx="48" cy="48" r="36" stroke="currentColor" strokeOpacity="0.14" strokeWidth="0.9" />
@@ -232,24 +232,24 @@ export default function App() {
                 rx="40"
                 ry="15"
                 transform="rotate(-24 48 48)"
-                stroke="#D99A26"
+                stroke="#FF4A10"
                 strokeOpacity="0.62"
                 strokeWidth="0.9"
               />
-              <circle cx="74" cy="31" r="3.4" fill="#D99A26" />
+              <circle cx="74" cy="31" r="3.4" fill="#FF4A10" />
             </svg>
 
-            <span className="font-sans text-[10.5px] font-medium uppercase tracking-[0.26em] text-[#8F600B]">
+            <span className="font-sans text-[10.5px] font-medium uppercase tracking-[0.26em] text-[#FF4A10]">
               404 — NOT FOUND
             </span>
             <h1
               id="not-found-heading"
-              className="mt-4 font-serif text-[44px] font-medium leading-[1.04] text-[#0A1F44] sm:text-[54px]"
+              className="mt-4 font-serif text-[44px] font-medium leading-[1.04] text-[#14150D] sm:text-[54px]"
             >
               Page not <em className="font-normal italic">found</em>
-              <span className="text-[#D99A26]">.</span>
+              <span className="text-[#FF4A10]">.</span>
             </h1>
-            <p className="mt-4 max-w-[40ch] font-sans text-[14.5px] leading-[1.68] text-[#0A1F44]/74">
+            <p className="mt-4 max-w-[40ch] font-sans text-[14.5px] leading-[1.68] text-[#14150D]/74">
               The page you’re looking for doesn’t exist or may have moved.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-5">
@@ -259,7 +259,7 @@ export default function App() {
                   e.preventDefault();
                   handleNavigate('#/');
                 }}
-                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-[#0A1F44] px-7 py-3 font-sans text-[13px] font-medium text-[#FAF6EE] transition-colors hover:bg-[#071734]"
+                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-[#14150D] px-7 py-3 font-sans text-[13px] font-medium text-[#F2ECDE] transition-opacity hover:opacity-90"
               >
                 <span>Return to Home</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
@@ -270,7 +270,7 @@ export default function App() {
                   e.preventDefault();
                   handleNavigate(CATALOG_ROUTE);
                 }}
-                className="editorial-link font-sans text-[13px] font-medium text-[#0A1F44] transition-opacity hover:opacity-75"
+                className="editorial-link font-sans text-[13px] font-medium text-[#FF4A10] transition-opacity hover:opacity-75"
               >
                 <span>Browse Books</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />

@@ -3,64 +3,76 @@ import React from 'react';
 /**
  * Large orbital background rings behind the hero 3D book.
  */
-export const HeroOrbitBg: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 760 540"
-    className={`pointer-events-none select-none overflow-visible ${className}`}
-    fill="none"
-  >
-    {/* Outer faint concentric circle top-right */}
-    <circle cx="520" cy="180" r="210" stroke="#0A1F44" strokeOpacity="0.06" strokeWidth="0.9" />
-    <circle cx="520" cy="180" r="165" stroke="#0A1F44" strokeOpacity="0.05" strokeWidth="0.8" />
-    <circle cx="520" cy="180" r="120" stroke="#0A1F44" strokeOpacity="0.05" strokeWidth="0.8" />
-    <circle cx="520" cy="180" r="76" stroke="#D99A26" strokeOpacity="0.18" strokeWidth="0.8" />
+export const HeroOrbitBg: React.FC<{ className?: string; tone?: 'dark' | 'light' }> = ({
+  className = '',
+  tone = 'dark',
+}) => {
+  const isDark = tone === 'dark';
+  const primaryRing = isDark ? '#F2ECDE' : '#14150D';
+  const secondaryRing = isDark ? '#D6E44A' : '#FF4A10';
+  const primaryOpacity = isDark ? 0.24 : 0.28;
+  const secondaryOpacity = isDark ? 0.36 : 0.45;
+  const faintOpacity = isDark ? 0.08 : 0.06;
 
-    {/* Sweeping tilted primary orbit */}
-    <ellipse
-      cx="395"
-      cy="255"
-      rx="320"
-      ry="96"
-      transform="rotate(-24 395 255)"
-      stroke="#0A1F44"
-      strokeOpacity="0.34"
-      strokeWidth="0.9"
-    />
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 760 540"
+      className={`pointer-events-none select-none overflow-visible ${className}`}
+      fill="none"
+    >
+      {/* Outer faint concentric circle top-right */}
+      <circle cx="520" cy="180" r="210" stroke={primaryRing} strokeOpacity={faintOpacity} strokeWidth="0.9" />
+      <circle cx="520" cy="180" r="165" stroke={primaryRing} strokeOpacity={faintOpacity} strokeWidth="0.8" />
+      <circle cx="520" cy="180" r="120" stroke={primaryRing} strokeOpacity={faintOpacity} strokeWidth="0.8" />
+      <circle cx="520" cy="180" r="76" stroke={secondaryRing} strokeOpacity={isDark ? 0.18 : 0.16} strokeWidth="0.8" />
 
-    {/* Inner secondary amber orbit */}
-    <ellipse
-      cx="395"
-      cy="255"
-      rx="288"
-      ry="78"
-      transform="rotate(-24 395 255)"
-      stroke="#D99A26"
-      strokeOpacity="0.58"
-      strokeWidth="0.95"
-    />
+      {/* Sweeping tilted primary orbit */}
+      <ellipse
+        cx="395"
+        cy="255"
+        rx="320"
+        ry="96"
+        transform="rotate(-24 395 255)"
+        stroke={primaryRing}
+        strokeOpacity={primaryOpacity}
+        strokeWidth="0.9"
+      />
 
-    {/* Delicate tertiary arc */}
-    <ellipse
-      cx="408"
-      cy="265"
-      rx="340"
-      ry="118"
-      transform="rotate(-20 408 265)"
-      stroke="#0A1F44"
-      strokeOpacity="0.09"
-      strokeWidth="0.75"
-    />
+      {/* Inner secondary orbit */}
+      <ellipse
+        cx="395"
+        cy="255"
+        rx="288"
+        ry="78"
+        transform="rotate(-24 395 255)"
+        stroke={secondaryRing}
+        strokeOpacity={secondaryOpacity}
+        strokeWidth="0.95"
+      />
 
-    {/* Solid amber satellite dot clearly visible on outer upper-right orbit */}
-    <circle cx="612" cy="98" r="9.5" fill="#D99A26" />
-    {/* Subtle secondary dot on lower left arc */}
-    <circle cx="118" cy="368" r="2.2" fill="#0A1F44" fillOpacity="0.28" />
-  </svg>
-);
+      {/* Delicate tertiary arc */}
+      <ellipse
+        cx="408"
+        cy="265"
+        rx="340"
+        ry="118"
+        transform="rotate(-20 408 265)"
+        stroke={primaryRing}
+        strokeOpacity={isDark ? 0.11 : 0.09}
+        strokeWidth="0.75"
+      />
+
+      {/* Solid orange satellite dot clearly visible on outer upper-right orbit */}
+      <circle cx="612" cy="98" r="9.5" fill="#FF4A10" />
+      {/* Subtle secondary dot on lower left arc */}
+      <circle cx="118" cy="368" r="2.2" fill={primaryRing} fillOpacity="0.32" />
+    </svg>
+  );
+};
 
 /**
- * Three principle editorial orbital line-art icons (01, 02, 03).
+ * Three principle editorial orbital line-art icons (01, 02, 03) on Green background.
  */
 export const PrincipleIcon: React.FC<{
   type: 'concentric' | 'target' | 'tablet';
@@ -74,14 +86,14 @@ export const PrincipleIcon: React.FC<{
         className={`h-[104px] w-[104px] ${className}`}
         fill="none"
       >
-        <circle cx="58" cy="58" r="50" stroke="#0A1F44" strokeOpacity="0.14" strokeWidth="0.85" />
-        <circle cx="58" cy="58" r="39" stroke="#D99A26" strokeOpacity="0.34" strokeWidth="0.85" />
-        <circle cx="58" cy="58" r="27" stroke="#D99A26" strokeOpacity="0.5" strokeWidth="0.85" />
-        <circle cx="58" cy="58" r="15" stroke="#D99A26" strokeOpacity="0.7" strokeWidth="0.9" />
+        <circle cx="58" cy="58" r="50" stroke="#F2ECDE" strokeOpacity="0.18" strokeWidth="0.85" />
+        <circle cx="58" cy="58" r="39" stroke="#D6E44A" strokeOpacity="0.34" strokeWidth="0.85" />
+        <circle cx="58" cy="58" r="27" stroke="#D6E44A" strokeOpacity="0.52" strokeWidth="0.85" />
+        <circle cx="58" cy="58" r="15" stroke="#D6E44A" strokeOpacity="0.76" strokeWidth="0.9" />
         {/* Center dot & orbital nodes */}
-        <circle cx="58" cy="58" r="4" fill="#D99A26" />
-        <circle cx="77" cy="40" r="2.2" fill="#D99A26" />
-        <circle cx="29" cy="34" r="2.6" fill="#D99A26" fillOpacity="0.9" />
+        <circle cx="58" cy="58" r="4" fill="#D6E44A" />
+        <circle cx="77" cy="40" r="2.2" fill="#D6E44A" />
+        <circle cx="29" cy="34" r="2.6" fill="#FF4A10" fillOpacity="0.95" />
       </svg>
     );
   }
@@ -94,11 +106,11 @@ export const PrincipleIcon: React.FC<{
         className={`h-[104px] w-[104px] ${className}`}
         fill="none"
       >
-        <circle cx="58" cy="58" r="48" stroke="#0A1F44" strokeOpacity="0.55" strokeWidth="0.95" />
-        <circle cx="58" cy="58" r="22" stroke="#0A1F44" strokeOpacity="0.5" strokeWidth="0.9" />
-        <line x1="10" y1="58" x2="106" y2="58" stroke="#0A1F44" strokeOpacity="0.45" strokeWidth="0.8" />
-        <line x1="58" y1="10" x2="58" y2="106" stroke="#0A1F44" strokeOpacity="0.45" strokeWidth="0.8" />
-        <circle cx="58" cy="58" r="7.5" fill="#D99A26" />
+        <circle cx="58" cy="58" r="48" stroke="#F2ECDE" strokeOpacity="0.45" strokeWidth="0.95" />
+        <circle cx="58" cy="58" r="22" stroke="#F2ECDE" strokeOpacity="0.55" strokeWidth="0.9" />
+        <line x1="10" y1="58" x2="106" y2="58" stroke="#F2ECDE" strokeOpacity="0.36" strokeWidth="0.8" />
+        <line x1="58" y1="10" x2="58" y2="106" stroke="#F2ECDE" strokeOpacity="0.36" strokeWidth="0.8" />
+        <circle cx="58" cy="58" r="7.5" fill="#D6E44A" />
       </svg>
     );
   }
@@ -117,8 +129,8 @@ export const PrincipleIcon: React.FC<{
         rx="58"
         ry="25"
         transform="rotate(-24 64 60)"
-        stroke="#0A1F44"
-        strokeOpacity="0.28"
+        stroke="#D6E44A"
+        strokeOpacity="0.38"
         strokeWidth="0.9"
       />
       {/* Tablet body */}
@@ -128,8 +140,8 @@ export const PrincipleIcon: React.FC<{
         width="56"
         height="92"
         rx="7"
-        fill="#FAF6EE"
-        stroke="#0A1F44"
+        fill="#163B33"
+        stroke="#F2ECDE"
         strokeOpacity="0.72"
         strokeWidth="1.05"
       />
@@ -140,26 +152,26 @@ export const PrincipleIcon: React.FC<{
         width="44"
         height="71"
         rx="2"
-        stroke="#0A1F44"
-        strokeOpacity="0.25"
+        stroke="#F2ECDE"
+        strokeOpacity="0.28"
         strokeWidth="0.8"
       />
       {/* Down arrow */}
       <path
         d="M64 36V71M64 71L54 61M64 71L74 61"
-        stroke="#0A1F44"
+        stroke="#D6E44A"
         strokeWidth="1.35"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       {/* Home indicator dot */}
-      <circle cx="64" cy="97.5" r="2.1" fill="#0A1F44" fillOpacity="0.55" />
+      <circle cx="64" cy="97.5" r="2.1" fill="#F2ECDE" fillOpacity="0.6" />
     </svg>
   );
 };
 
 /**
- * Large orbital arcs for the dark navy Philosophy section.
+ * Large orbital arcs for the Green Philosophy & Quote sections.
  */
 export const PhilosophyOrbitBg: React.FC<{ className?: string }> = ({ className = '' }) => (
   <svg
@@ -173,7 +185,7 @@ export const PhilosophyOrbitBg: React.FC<{ className?: string }> = ({ className 
       cx="360"
       cy="280"
       r="165"
-      stroke="#FAF6EE"
+      stroke="#F2ECDE"
       strokeOpacity="0.16"
       strokeWidth="0.9"
       strokeDasharray="1.5 5"
@@ -182,7 +194,7 @@ export const PhilosophyOrbitBg: React.FC<{ className?: string }> = ({ className 
       cx="360"
       cy="280"
       r="245"
-      stroke="#FAF6EE"
+      stroke="#F2ECDE"
       strokeOpacity="0.12"
       strokeWidth="0.8"
     />
@@ -190,7 +202,7 @@ export const PhilosophyOrbitBg: React.FC<{ className?: string }> = ({ className 
       cx="360"
       cy="280"
       r="315"
-      stroke="#FAF6EE"
+      stroke="#F2ECDE"
       strokeOpacity="0.12"
       strokeWidth="0.85"
     />
@@ -201,8 +213,8 @@ export const PhilosophyOrbitBg: React.FC<{ className?: string }> = ({ className 
       rx="300"
       ry="118"
       transform="rotate(-24 340 280)"
-      stroke="#D99A26"
-      strokeOpacity="0.55"
+      stroke="#D6E44A"
+      strokeOpacity="0.48"
       strokeWidth="1"
     />
     <ellipse
@@ -211,7 +223,7 @@ export const PhilosophyOrbitBg: React.FC<{ className?: string }> = ({ className 
       rx="268"
       ry="96"
       transform="rotate(-22 350 285)"
-      stroke="#FAF6EE"
+      stroke="#F2ECDE"
       strokeOpacity="0.22"
       strokeWidth="0.85"
     />
@@ -221,95 +233,107 @@ export const PhilosophyOrbitBg: React.FC<{ className?: string }> = ({ className 
       rx="330"
       ry="145"
       transform="rotate(-28 345 275)"
-      stroke="#FAF6EE"
+      stroke="#F2ECDE"
       strokeOpacity="0.1"
       strokeWidth="0.75"
     />
-    {/* Amber satellite dots */}
-    <circle cx="486" cy="70" r="14" fill="#D99A26" />
-    <circle cx="156" cy="402" r="4.2" fill="#D99A26" fillOpacity="0.85" />
-    <circle cx="290" cy="422" r="1.8" fill="#FAF6EE" fillOpacity="0.45" />
+    {/* Orange satellite dots */}
+    <circle cx="486" cy="70" r="14" fill="#FF4A10" />
+    <circle cx="156" cy="402" r="4.2" fill="#D6E44A" fillOpacity="0.85" />
+    <circle cx="290" cy="422" r="1.8" fill="#F2ECDE" fillOpacity="0.45" />
   </svg>
 );
 
 /**
- * Newsletter orbital arc with tilted minimalist line-art envelope.
+ * Newsletter orbital arc with tilted minimalist line-art envelope on Cream background.
  */
 export const NewsletterEnvelopeOrbit: React.FC<{ className?: string }> = ({ className = '' }) => (
   <svg
     aria-hidden="true"
-    viewBox="0 0 460 320"
-    className={`pointer-events-none select-none overflow-visible ${className}`}
+    viewBox="0 0 460 272"
+    className={`pointer-events-none select-none ${className}`}
     fill="none"
   >
-    {/* Large sweeping orbit */}
+    {/* Secondary outer orbit */}
     <ellipse
-      cx="248"
-      cy="168"
-      rx="260"
-      ry="120"
-      transform="rotate(-14 248 168)"
-      stroke="#D99A26"
-      strokeOpacity="0.32"
-      strokeWidth="0.9"
-    />
-    <ellipse
-      cx="260"
-      cy="184"
-      rx="290"
-      ry="145"
-      transform="rotate(-10 260 184)"
-      stroke="#0A1F44"
-      strokeOpacity="0.06"
-      strokeWidth="0.8"
-    />
-    {/* Solid amber satellite dot on upper right */}
-    <circle cx="388" cy="116" r="10.5" fill="#D99A26" />
-
-    {/* Inner subtle ring surrounding the envelope */}
-    <circle cx="215" cy="145" r="78" stroke="#0A1F44" strokeOpacity="0.07" strokeWidth="0.8" />
-    <ellipse
-      cx="215"
-      cy="145"
-      rx="92"
-      ry="36"
-      transform="rotate(-18 215 145)"
-      stroke="#0A1F44"
-      strokeOpacity="0.16"
-      strokeWidth="0.85"
+      cx="230"
+      cy="134"
+      rx="204"
+      ry="92"
+      transform="rotate(-10 230 134)"
+      stroke="#14150D"
+      strokeOpacity="0.24"
+      strokeWidth="1.2"
     />
 
-    {/* Tilted editorial line-art envelope */}
-    <g transform="rotate(-12 215 145)">
+    {/* Inner Green framing circle around envelope */}
+    <circle
+      cx="230"
+      cy="134"
+      r="98"
+      stroke="#163B33"
+      strokeOpacity="0.26"
+      strokeWidth="1.2"
+    />
+
+    {/* Primary tilted Orange orbit */}
+    <ellipse
+      cx="230"
+      cy="134"
+      rx="186"
+      ry="76"
+      transform="rotate(-16 230 134)"
+      stroke="#FF4A10"
+      strokeOpacity="0.82"
+      strokeWidth="1.6"
+    />
+
+    {/* Solid Orange satellite dot locked exactly onto the primary orbit (t = -38 deg) */}
+    <circle
+      cx="358"
+      cy="48.6"
+      r="8.5"
+      fill="#FF4A10"
+      stroke="#F2ECDE"
+      strokeWidth="2"
+    />
+
+    {/* Small Ink node locked exactly onto the lower-left arc of the primary orbit (t = 148 deg) */}
+    <circle cx="89.5" cy="216.2" r="3.5" fill="#14150D" />
+
+    {/* Tilted editorial line-art envelope (enlarged and bolded) */}
+    <g transform="rotate(-10 230 134)">
       <rect
-        x="160"
-        y="107"
-        width="110"
-        height="76"
-        rx="2"
-        fill="#F5F0E5"
-        stroke="#0A1F44"
-        strokeOpacity="0.58"
-        strokeWidth="1"
+        x="152"
+        y="81"
+        width="156"
+        height="106"
+        rx="4"
+        fill="#F2ECDE"
+        stroke="#14150D"
+        strokeWidth="1.9"
       />
       <path
-        d="M161 108L215 148L269 108"
-        stroke="#0A1F44"
-        strokeOpacity="0.52"
-        strokeWidth="0.95"
+        d="M153.5 83L230 139L306.5 83"
+        stroke="#14150D"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
-        d="M162 182L198 148M268 182L232 148"
-        stroke="#0A1F44"
-        strokeOpacity="0.22"
-        strokeWidth="0.8"
+        d="M153.5 185.5L205 137M306.5 185.5L255 137"
+        stroke="#14150D"
+        strokeOpacity="0.34"
+        strokeWidth="1.25"
+        strokeLinecap="round"
       />
+      <circle cx="230" cy="139" r="5" fill="#FF4A10" />
     </g>
   </svg>
 );
 
 /**
- * Subtle sweeping bottom-right orbital accent for the editorial footer.
+ * Subtle sweeping bottom-right orbital accent for the Cream editorial footer.
  */
 export const FooterOrbitAccent: React.FC<{ className?: string }> = ({ className = '' }) => (
   <svg
@@ -324,7 +348,7 @@ export const FooterOrbitAccent: React.FC<{ className?: string }> = ({ className 
       rx="150"
       ry="56"
       transform="rotate(-28 200 125)"
-      stroke="#0A1F44"
+      stroke="#14150D"
       strokeOpacity="0.16"
       strokeWidth="0.85"
     />
@@ -334,10 +358,10 @@ export const FooterOrbitAccent: React.FC<{ className?: string }> = ({ className 
       rx="128"
       ry="42"
       transform="rotate(-26 205 132)"
-      stroke="#D99A26"
+      stroke="#FF4A10"
       strokeOpacity="0.34"
       strokeWidth="0.85"
     />
-    <circle cx="176" cy="112" r="7" fill="#D99A26" fillOpacity="0.6" />
+    <circle cx="176" cy="112" r="7" fill="#FF4A10" fillOpacity="0.7" />
   </svg>
 );

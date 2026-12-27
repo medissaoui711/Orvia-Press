@@ -2,23 +2,47 @@ import React from 'react';
 
 interface BrandMarkProps {
   className?: string;
+  tone?: 'dark' | 'light';
+  size?: 'default' | 'footer';
 }
 
 /**
  * Vector recreation of the ORVIA PRESS wordmark with its signature orbital ring
- * intersecting the letter "O" and amber satellite dot.
+ * intersecting the letter "O" and orange satellite dot.
  */
-export const BrandMark: React.FC<BrandMarkProps> = ({ className = '' }) => {
+export const BrandMark: React.FC<BrandMarkProps> = ({
+  className = '',
+  tone = 'light',
+  size = 'default',
+}) => {
+  const isDark = tone === 'dark';
+  const isFooter = size === 'footer';
+  const textColor = isDark ? 'text-[#F2ECDE]' : 'text-[#14150D]';
+  const subTextColor = isDark ? 'text-[#F2ECDE]/80' : 'text-[#14150D]/75';
+  const strokeColor = isDark ? '#F2ECDE' : '#14150D';
+
   return (
-    <span className={`inline-flex flex-col items-start leading-none select-none ${className}`}>
-      <span className="relative inline-flex items-baseline font-serif text-[25px] font-medium tracking-[0.14em] text-[#0A1F44]">
-        <span className="relative inline-block mr-[0.02em]">
+    <span
+      className={`inline-flex flex-col items-start leading-none select-none overflow-visible ${
+        isFooter ? 'pl-[11px] pt-[5px] pr-[4px] pb-[2px]' : ''
+      } ${className}`}
+    >
+      <span
+        className={`relative inline-flex items-baseline font-serif font-medium tracking-[0.14em] ${textColor} ${
+          isFooter ? 'text-[34px]' : 'text-[25px]'
+        }`}
+      >
+        <span className="relative inline-block mr-[0.04em]">
           O
           {/* Orbital ring around O */}
           <svg
             aria-hidden="true"
             viewBox="0 0 42 28"
-            className="pointer-events-none absolute -left-[9px] top-[1px] h-[22px] w-[36px] overflow-visible"
+            className={`pointer-events-none absolute overflow-visible ${
+              isFooter
+                ? '-left-[11px] top-[2px] h-[30px] w-[49px]'
+                : '-left-[9px] top-[1px] h-[22px] w-[36px]'
+            }`}
             fill="none"
           >
             <ellipse
@@ -27,16 +51,22 @@ export const BrandMark: React.FC<BrandMarkProps> = ({ className = '' }) => {
               rx="18"
               ry="7"
               transform="rotate(-24 19 14)"
-              stroke="#0A1F44"
-              strokeWidth="0.9"
-              strokeOpacity="0.55"
+              stroke={strokeColor}
+              strokeWidth={isFooter ? '1.15' : '0.9'}
+              strokeOpacity={isFooter ? '0.82' : '0.55'}
             />
-            <circle cx="32.5" cy="7.5" r="2.1" fill="#D99A26" />
+            <circle cx="32.5" cy="7.5" r={isFooter ? '2.5' : '2.1'} fill="#FF4A10" />
           </svg>
         </span>
         <span>RVIA</span>
       </span>
-      <span className="mt-[2px] self-center pl-[16px] font-sans text-[7.5px] font-medium uppercase tracking-[0.42em] text-[#0A1F44]/75">
+      <span
+        className={`self-center font-sans font-medium uppercase ${subTextColor} ${
+          isFooter
+            ? 'mt-[5px] pl-[24px] text-[10px] tracking-[0.42em]'
+            : 'mt-[2px] pl-[16px] text-[7.5px] tracking-[0.42em]'
+        }`}
+      >
         PRESS
       </span>
     </span>

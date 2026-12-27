@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#FAF6EE"/>
-  <circle cx="32" cy="34" r="16" stroke="#0A1F44" stroke-width="3.2"/>
+  <rect width="64" height="64" rx="14" fill="#14150D"/>
+  <circle cx="32" cy="34" r="16" stroke="#F2ECDE" stroke-width="3.2"/>
   <ellipse
     cx="32"
     cy="34"
     rx="25"
     ry="9.5"
     transform="rotate(-24 32 34)"
-    stroke="#0A1F44"
+    stroke="#F2ECDE"
     stroke-opacity="0.72"
     stroke-width="2"
   />
-  <circle cx="51" cy="21" r="4.8" fill="#D99A26"/>
+  <circle cx="51" cy="21" r="4.8" fill="#FF4A10"/>
 </svg>

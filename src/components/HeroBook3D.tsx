@@ -250,14 +250,14 @@ export const HeroBook3D: React.FC<HeroBook3DProps> = ({ onParallax }) => {
       <div
         ref={shadowRef}
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-12px] left-1/2 h-[18px] w-[76%] rounded-full bg-[#0A1F44]/16 blur-[12px]"
+        className="pointer-events-none absolute bottom-[-12px] left-1/2 h-[18px] w-[76%] rounded-full bg-[#14150D]/45 blur-[12px]"
         style={{ transform: 'translate(-50%, 0)' }}
       />
       <div ref={bookRef} className="hero-book relative aspect-[0.72] w-[198px] sm:w-[228px] md:w-[224px] lg:w-[260px] xl:w-[286px]">
         {/* 2. Spine — left face, real thickness, outward normal */}
         <div
           aria-hidden="true"
-          className="absolute inset-y-0 left-1/2 bg-[#0A1F44]"
+          className="absolute inset-y-0 left-1/2 bg-[#163B33]"
           style={{
             width: THICKNESS,
             marginLeft: -HALF,
@@ -266,13 +266,13 @@ export const HeroBook3D: React.FC<HeroBook3DProps> = ({ onParallax }) => {
           }}
         >
           <div className="flex h-full w-full flex-col items-center justify-between py-4">
-            <span className="h-[1px] w-3.5 bg-[#D99A26]" />
+            <span className="h-[1px] w-3.5 bg-[#D6E44A]" />
             <span
-              className="font-sans whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.14em] text-[#FAF6EE] [writing-mode:vertical-rl]"
+              className="font-sans whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.14em] text-[#F2ECDE] [writing-mode:vertical-rl]"
             >
               Answer Faster, Stay Human
             </span>
-            <span className="font-sans whitespace-nowrap text-[7px] font-medium uppercase tracking-[0.14em] text-[#D99A26] [writing-mode:vertical-rl]">
+            <span className="font-sans whitespace-nowrap text-[7px] font-medium uppercase tracking-[0.14em] text-[#D6E44A] [writing-mode:vertical-rl]">
               Orvia Press
             </span>
           </div>
@@ -281,21 +281,21 @@ export const HeroBook3D: React.FC<HeroBook3DProps> = ({ onParallax }) => {
         {/* 3. Page block edge — right face, outward normal */}
         <div
           aria-hidden="true"
-          className="absolute inset-y-[3px] left-1/2 bg-[#F3EDDF]"
+          className="absolute inset-y-[3px] left-1/2 bg-[#F2ECDE]"
           style={{
             width: THICKNESS,
             marginLeft: -HALF,
             transform: 'rotateY(90deg) translateZ(calc(var(--bw) / 2))',
             backfaceVisibility: 'hidden',
             backgroundImage:
-              'repeating-linear-gradient(to right, rgba(10,31,68,0.10) 0px, rgba(10,31,68,0.10) 1px, transparent 1px, transparent 2.5px)',
+              'repeating-linear-gradient(to right, rgba(20,21,13,0.12) 0px, rgba(20,21,13,0.12) 1px, transparent 1px, transparent 2.5px)',
           }}
         />
 
         {/* 4. Back cover — existing design language and existing book texts only */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[2px] border border-[#0A1F44]/12 bg-[#F7F3EA] p-[10%] text-[#0A1F44] sm:p-[12%]"
+          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[2px] border border-[#14150D]/14 bg-[#F2ECDE] p-[10%] text-[#14150D] sm:p-[12%]"
           style={{
             transform: `rotateY(180deg) translateZ(${HALF}px)`,
             backfaceVisibility: 'hidden',
@@ -307,40 +307,40 @@ export const HeroBook3D: React.FC<HeroBook3DProps> = ({ onParallax }) => {
             className="pointer-events-none absolute inset-0 h-full w-full"
             fill="none"
           >
-            <circle cx="120" cy="145" r="78" stroke="#0A1F44" strokeOpacity="0.1" strokeWidth="0.8" />
+            <circle cx="120" cy="145" r="78" stroke="#163B33" strokeOpacity="0.16" strokeWidth="0.9" />
             <ellipse
               cx="120"
               cy="145"
               rx="105"
               ry="34"
               transform="rotate(-22 120 145)"
-              stroke="#D99A26"
-              strokeOpacity="0.4"
+              stroke="#FF4A10"
+              strokeOpacity="0.45"
               strokeWidth="0.9"
             />
-            <circle cx="182" cy="112" r="3.4" fill="#D99A26" />
+            <circle cx="182" cy="112" r="3.4" fill="#FF4A10" />
           </svg>
-          <div className="relative z-10 flex items-center justify-between font-sans text-[7px] uppercase tracking-[0.22em] text-[#0A1F44]/58">
+          <div className="relative z-10 flex items-center justify-between font-sans text-[7px] uppercase tracking-[0.22em] text-[#14150D]/62">
             <span>Practical AI</span>
             <span>Vol. 01</span>
           </div>
           <div className="relative z-10 my-auto py-4 text-center">
-            <p className="font-serif text-[12.5px] italic leading-[1.4] sm:text-[16px] sm:leading-[1.45] text-[#0A1F44]">
+            <p className="font-serif text-[12.5px] italic leading-[1.4] sm:text-[16px] sm:leading-[1.45] text-[#14150D]">
               AI sorts, drafts, and answers the routine, while the owner decides anything
               sensitive.
             </p>
-            <span aria-hidden="true" className="mx-auto mt-4 block h-[1px] w-10 bg-[#D99A26]" />
-            <p className="mt-4 font-sans text-[7.5px] leading-[1.6] text-[#0A1F44]/72 sm:text-[8px]">
+            <span aria-hidden="true" className="mx-auto mt-4 block h-[1px] w-10 bg-[#FF4A10]" />
+            <p className="mt-4 font-sans text-[7.5px] leading-[1.6] text-[#14150D]/74 sm:text-[8px]">
               22 message templates, 13 prompts, and checklists for small-business customer
               messages.
             </p>
-            <p className="mt-3 font-sans text-[6.5px] uppercase tracking-[0.2em] text-[#0A1F44]/52">
+            <p className="mt-3 font-sans text-[6.5px] uppercase tracking-[0.2em] text-[#FF4A10]">
               Triage · Voice · Human Judgment
             </p>
           </div>
-          <div className="relative z-10 flex items-end justify-between border-t border-[#0A1F44]/12 pt-3">
-            <BrandMark className="origin-bottom-left scale-[0.58]" />
-            <div className="flex flex-col items-end gap-1 font-sans text-[6px] uppercase tracking-[0.2em] text-[#0A1F44]/52">
+          <div className="relative z-10 flex items-end justify-between border-t border-[#14150D]/14 pt-3">
+            <BrandMark tone="light" className="origin-bottom-left scale-[0.58]" />
+            <div className="flex flex-col items-end gap-1 font-sans text-[6px] uppercase tracking-[0.2em] text-[#14150D]/58">
               <span>PDF + EPUB</span>
               <span className="tabular-nums">167 pages</span>
             </div>
@@ -349,7 +349,7 @@ export const HeroBook3D: React.FC<HeroBook3DProps> = ({ onParallax }) => {
 
         {/* 1. Front cover — the current cover art, exactly as it is */}
         <div
-          className="absolute inset-0 overflow-hidden rounded-[2px] border border-[#0A1F44]/12 bg-[#F7F3EA]"
+          className="absolute inset-0 overflow-hidden rounded-[2px] border border-[#14150D]/14 bg-[#F2ECDE]"
           style={{
             transform: `translateZ(${HALF}px)`,
             backfaceVisibility: 'hidden',
@@ -363,7 +363,7 @@ export const HeroBook3D: React.FC<HeroBook3DProps> = ({ onParallax }) => {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-[9px] bg-gradient-to-r from-[#0A1F44]/10 via-white/40 to-transparent"
+            className="pointer-events-none absolute inset-y-0 left-0 w-[9px] bg-gradient-to-r from-[#14150D]/12 via-[#F2ECDE]/35 to-transparent"
           />
         </div>
       </div>
