@@ -40,7 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView = 'home', onNavigate 
             }
           }}
           aria-label="Orvia Press Home"
-          className="shrink-0 whitespace-nowrap py-1 focus-visible:rounded-sm"
+          className="shrink-0 whitespace-nowrap py-1 pl-[12px] focus-visible:rounded-sm"
         >
           <BrandMark tone="dark" />
         </a>

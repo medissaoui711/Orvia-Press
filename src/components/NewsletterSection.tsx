@@ -88,7 +88,7 @@ export const NewsletterSection: React.FC = () => {
               </button>
             </form>
 
-            <p className="mt-3.5 font-sans text-[12px] text-[#14150D]/68" aria-live="polite">
+            <p className="mt-3.5 font-sans text-[14px] text-[#14150D]/68" aria-live="polite">
               {submitted
                 ? 'Sign-up is not live yet — this preview does not store or send your email.'
                 : 'The monthly letter is coming soon. Sign-ups are not connected to a mail server yet.'}

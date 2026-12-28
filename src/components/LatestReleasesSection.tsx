@@ -59,7 +59,7 @@ export const LatestReleasesSection: React.FC<LatestReleasesSectionProps> = ({ on
                           {book.title}
                         </a>
                       </h3>
-                      <p className="mt-1.5 font-sans text-[12.5px] leading-[1.5] text-[#14150D]/68">
+                      <p className="mt-1.5 font-sans text-[15px] leading-[1.5] text-[#14150D]/85">
                         {book.subtitle}
                       </p>
                     </div>
@@ -67,7 +67,7 @@ export const LatestReleasesSection: React.FC<LatestReleasesSectionProps> = ({ on
 
                   {/* Price & Circular Arrow Button */}
                   <div className="mt-4 flex items-center justify-between">
-                    <span className="font-sans text-[13.5px] font-medium tabular-nums text-[#14150D]">
+                    <span className="font-sans text-[14px] font-medium tabular-nums text-[#14150D]">
                       <span aria-hidden="true" className="mr-2 text-[#14150D]/35">
                         —
                       </span>

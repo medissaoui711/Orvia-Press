@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowRight, Search, X } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {
   CATALOG_BOOKS,
   CATALOG_CATEGORIES,
@@ -8,8 +8,6 @@ import {
 import { BookCoverArt } from './BookCoverArt';
 import { CrosshairMark } from './BrandMark';
 import { Reveal } from './Reveal';
-
-type SortOption = 'latest' | 'price-asc' | 'price-desc';
 
 interface CatalogPageProps {
   onOpenBook: (href: string) => void;
@@ -87,47 +85,21 @@ const CardFrameOrbit: React.FC = () => (
 
 export const CatalogPage: React.FC<CatalogPageProps> = ({ onOpenBook }) => {
   const [selectedCategory, setSelectedCategory] = useState<'All Books' | BookCategory>('All Books');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<SortOption>('latest');
   const filterBarRef = useRef<HTMLDivElement>(null);
 
   const filteredBooks = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
+    const list = CATALOG_BOOKS.filter(
+      (book) => selectedCategory === 'All Books' || book.category === selectedCategory
+    );
+    return [...list].sort((a, b) => b.releaseOrder - a.releaseOrder);
+  }, [selectedCategory]);
 
-    const list = CATALOG_BOOKS.filter((book) => {
-      const matchesCategory =
-        selectedCategory === 'All Books' || book.category === selectedCategory;
-
-      const matchesQuery =
-        !query ||
-        book.title.toLowerCase().includes(query) ||
-        book.subtitle.toLowerCase().includes(query) ||
-        book.category.toLowerCase().includes(query) ||
-        book.keywords.some((kw) => kw.toLowerCase().includes(query));
-
-      return matchesCategory && matchesQuery;
-    });
-
-    const sorted = [...list];
-    if (sortBy === 'price-asc') {
-      sorted.sort((a, b) => a.priceAmount - b.priceAmount);
-    } else if (sortBy === 'price-desc') {
-      sorted.sort((a, b) => b.priceAmount - a.priceAmount);
-    } else {
-      sorted.sort((a, b) => b.releaseOrder - a.releaseOrder);
-    }
-
-    return sorted;
-  }, [selectedCategory, searchQuery, sortBy]);
-
-  const handleClearSearch = () => {
-    setSearchQuery('');
+  const handleResetCategory = () => {
     setSelectedCategory('All Books');
   };
 
   const handleBrowseBySystem = () => {
     setSelectedCategory('Systems');
-    setSearchQuery('');
     filterBarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -144,8 +116,8 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onOpenBook }) => {
         <CrosshairMark className="absolute left-5 top-5 hidden text-[#14150D]/16 xl:block" />
         <CrosshairMark className="absolute right-5 top-5 hidden text-[#14150D]/16 xl:block" />
 
-        <div className="mx-auto max-w-[1280px] px-5 pt-12 pb-12 sm:px-8 sm:pt-16 sm:pb-14 lg:px-12 lg:pt-16 lg:pb-16">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div className="mx-auto max-w-[1280px] px-5 pt-9 pb-8 sm:px-8 sm:pt-12 sm:pb-10 lg:px-12 lg:pt-12 lg:pb-10">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
             {/* Left Heading Block */}
             <div className="lg:col-span-6">
               <div className="mb-5 flex items-center gap-3.5">
@@ -164,42 +136,18 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onOpenBook }) => {
               </h1>
 
               <p className="mt-5 max-w-[42ch] font-sans text-[14.5px] leading-[1.68] text-[#14150D]/74 sm:text-[15.5px]">
-                Practical systems for creators, founders, and independent professionals — designed
-                for clarity, built for output.
+                Practical systems for professionals and solopreneurs — designed for clarity, built
+                for output.
               </p>
-
-              {/* Editorial Summary Row */}
-              <div className="mt-10 grid max-w-[420px] grid-cols-3 gap-4 border-t border-[#14150D]/14 pt-5 sm:gap-6">
-                <div className="flex flex-col gap-1 border-r border-[#14150D]/12 pr-3">
-                  <span className="font-serif text-[19px] font-medium leading-none tabular-nums text-[#FF4A10]">
-                    01
-                  </span>
-                  <span className="font-sans text-[10.5px] text-[#14150D]/68">Real release</span>
-                </div>
-                <div className="flex flex-col gap-1 border-r border-[#14150D]/12 pr-3">
-                  <span className="font-serif text-[19px] font-medium leading-none tabular-nums text-[#FF4A10]">
-                    05
-                  </span>
-                  <span className="font-sans text-[10.5px] text-[#14150D]/68">Categories</span>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <span className="font-serif text-[19px] font-medium leading-none tabular-nums text-[#FF4A10]">
-                    100%
-                  </span>
-                  <span className="font-sans text-[10.5px] text-[#14150D]/68">
-                    Digitally published
-                  </span>
-                </div>
-              </div>
             </div>
 
             {/* Right Orbital Visual & Note */}
             <div className="relative flex flex-col items-end justify-center lg:col-span-6">
-              <div className="relative w-full max-w-[480px] sm:max-w-[540px]">
-                <CatalogHeroOrbit className="h-auto w-full" />
+              <div className="relative flex w-full justify-end">
+                <CatalogHeroOrbit className="h-[115px] w-auto max-w-full sm:h-[130px] lg:h-[145px]" />
               </div>
               <div className="mt-2 text-right font-sans">
-                <p className="text-[9.5px] font-medium uppercase tracking-[0.22em] text-[#14150D]/72">
+                <p className="text-[13px] font-medium uppercase tracking-[0.22em] text-[#14150D]/72">
                   ONE REAL RELEASE,
                   <br />
                   A ROADMAP AFTER IT
@@ -208,23 +156,22 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onOpenBook }) => {
                   aria-hidden="true"
                   className="mt-2 inline-block h-[1px] w-6 bg-[#FF4A10]"
                 />
-                <p className="mt-1.5 text-[11px] text-[#14150D]/62">Roadmap titles enter production only after demand analysis.</p>
+                <p className="mt-1.5 text-[14px] text-[#14150D]/62">Roadmap titles enter production only after demand analysis.</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Filters, Search & Sort Toolbar */}
+      {/* Category Filter Toolbar */}
       <section
-        aria-label="Filter and search catalog"
+        aria-label="Filter catalog"
         ref={filterBarRef}
         className="scroll-mt-20 border-t border-[#14150D]/12 bg-[#F2ECDE]"
       >
-        <div className="mx-auto max-w-[1280px] px-5 pt-9 pb-16 sm:px-8 sm:pt-10 sm:pb-24 lg:px-12">
-          {/* Controls Row */}
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            {/* Category Filter Pills */}
+        <div className="mx-auto max-w-[1280px] px-5 pt-6 pb-16 sm:px-8 sm:pt-7 sm:pb-24 lg:px-12">
+          {/* Category Filter Pills */}
+          <div className="border-b border-[#14150D]/12 pb-5">
             <div
               role="group"
               aria-label="Book categories"
@@ -248,62 +195,6 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onOpenBook }) => {
                   </button>
                 );
               })}
-            </div>
-
-            {/* Live Search Field */}
-            <div className="relative w-full lg:w-[270px]">
-              <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#14150D]/48"
-                strokeWidth={1.7}
-                aria-hidden="true"
-              />
-              <label htmlFor="catalog-search" className="sr-only">
-                Search titles, topics
-              </label>
-              <input
-                id="catalog-search"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search titles, topics..."
-                className="h-[40px] w-full rounded-full border border-[#14150D]/22 bg-[#F2ECDE] pl-9 pr-9 font-sans text-[12.5px] text-[#14150D] placeholder:text-[#14150D]/45 transition-colors focus:border-[#14150D]/60 focus:outline-none"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[#14150D]/55 transition-colors hover:bg-[#14150D]/10 hover:text-[#14150D]"
-                >
-                  <X className="h-3.5 w-3.5" strokeWidth={1.8} />
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Count & Sort Row */}
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#14150D]/12 pb-4">
-            <p className="font-sans text-[10px] font-medium uppercase tracking-[0.22em] tabular-nums text-[#14150D]/60">
-              SHOWING {filteredBooks.length} OF {CATALOG_BOOKS.length} TITLES
-            </p>
-
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor="catalog-sort"
-                className="font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-[#14150D]/60"
-              >
-                SORT:
-              </label>
-              <select
-                id="catalog-sort"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="cursor-pointer bg-transparent pr-1 font-sans text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#14150D] focus:outline-none"
-              >
-                <option value="latest">Latest</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-              </select>
             </div>
           </div>
 
@@ -330,21 +221,21 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onOpenBook }) => {
                 <circle cx="67" cy="30" r="3" fill="#FF4A10" />
               </svg>
               <h2 className="font-serif text-[28px] font-medium text-[#14150D] sm:text-[32px]">
-                No titles match your search.
+                No titles in this category.
               </h2>
               <p className="mt-2 max-w-[38ch] font-sans text-[13.5px] leading-[1.6] text-[#14150D]/68">
-                Try a different title or return to all categories in the catalog.
+                Return to all categories in the catalog.
               </p>
               <button
                 type="button"
-                onClick={handleClearSearch}
+                onClick={handleResetCategory}
                 className="mt-7 inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#14150D] px-6 py-2.5 font-sans text-[12.5px] font-medium text-[#F2ECDE] transition-opacity hover:opacity-90"
               >
-                <span>Clear search</span>
+                <span>All Books</span>
               </button>
             </div>
           ) : (
-            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-7 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-9 lg:gap-y-14">
+            <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-7 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-9 lg:gap-y-14">
               {filteredBooks.map((book, idx) => (
                 <Reveal key={book.id} delayMs={Math.min(idx * 50, 220)}>
                   <article className="book-card-trigger group flex h-full flex-col">
@@ -353,10 +244,10 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onOpenBook }) => {
                       href={book.href}
                       onClick={(e) => handleBookClick(e, book.href)}
                       aria-label={book.title}
-                      className="relative isolate flex aspect-[0.94] w-full items-center justify-center overflow-hidden rounded-[2px] border border-[#14150D]/12 bg-[#14150D]/[0.03] p-3 sm:p-6 focus-visible:outline-offset-2"
+                      className="relative isolate flex aspect-[0.80] w-full items-center justify-center overflow-hidden rounded-[2px] border border-[#14150D]/12 bg-[#14150D]/[0.03] p-2 sm:p-3 lg:p-3.5 focus-visible:outline-offset-2"
                     >
                       <CardFrameOrbit />
-                      <div className="relative z-20 flex items-center justify-center">
+                      <div className="relative z-20 flex h-full w-full items-center justify-center">
                         <BookCoverArt bookId={book.id} size="catalog" />
                       </div>
                     </a>

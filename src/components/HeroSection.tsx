@@ -1,6 +1,6 @@
 import React, { useCallback, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { FEATURED_RELEASE, HERO_MINI_PRINCIPLES } from '../data/homepage';
+import { FEATURED_RELEASE } from '../data/homepage';
 import { HeroBook3D } from './HeroBook3D';
 import { CrosshairMark } from './BrandMark';
 import { HeroOrbitBg } from './OrbitMotifs';
@@ -39,7 +39,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             <div className="mb-5 flex items-center gap-3.5 sm:mb-6">
               <span aria-hidden="true" className="h-[1px] w-7 bg-[#D6E44A]" />
               <span className="font-sans text-[10.5px] font-medium uppercase tracking-[0.26em] text-[#F2ECDE]/78">
-                PREMIUM DIGITAL PUBLISHING
+                PRACTICAL SYSTEMS — ONE BOOK A MONTH
               </span>
             </div>
 
@@ -54,8 +54,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
 
             {/* Subtitle */}
             <p className="mt-6 max-w-[38ch] font-sans text-[14.5px] leading-[1.68] text-[#F2ECDE]/76 sm:text-[15px] lg:mt-7 lg:text-[15.5px]">
-              Practical systems and ideas for creators, founders, and independent professionals
-              building meaningful work — on your own terms.
+              Practical systems for professionals and solopreneurs. One carefully made book, every
+              month.
             </p>
 
             {/* Primary & Secondary Actions */}
@@ -83,19 +83,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
               </a>
             </div>
 
-            {/* Editorial Mini Index Strip (01 / 02 / 03) */}
-            <div className="mt-10 grid max-w-[440px] grid-cols-3 gap-4 border-t border-[#F2ECDE]/15 pt-5 sm:gap-5 lg:mt-12">
-              {HERO_MINI_PRINCIPLES.map((item) => (
-                <div key={item.number} className="flex flex-col gap-1.5">
-                  <span className="font-serif text-[13px] font-medium tabular-nums text-[#D6E44A]">
-                    {item.number}
-                  </span>
-                  <span className="whitespace-pre-line font-sans text-[11px] leading-[1.4] text-[#F2ECDE]/74">
-                    {item.text}
-                  </span>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* Right Column: 3D Deep Focus OS Book (with anchored orbit) + Featured Release Metadata */}

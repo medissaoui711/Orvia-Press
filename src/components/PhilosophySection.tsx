@@ -59,7 +59,7 @@ export const PhilosophySection: React.FC = () => {
                   <span className="mt-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-[#F2ECDE]/90">
                     {pillar.label}
                   </span>
-                  <span className="whitespace-pre-line font-sans text-[12px] leading-[1.5] text-[#F2ECDE]/72">
+                  <span className="whitespace-pre-line font-sans text-[15px] leading-[1.5] text-[#F2ECDE]/72">
                     {pillar.description}
                   </span>
                 </div>

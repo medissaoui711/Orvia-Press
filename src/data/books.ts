@@ -12,7 +12,7 @@ export type BookId =
   | 'designing-your-life'
   | 'the-systems-workbook';
 
-export type BookCategory = 'Practical AI' | 'Systems' | 'Solo Business' | 'Money' | 'AI Workflows';
+export type BookCategory = 'Systems' | 'Solo Business' | 'Money';
 export type BookStatus = 'available' | 'coming-soon' | 'roadmap';
 
 export interface BookChapter {
@@ -64,11 +64,9 @@ export interface BookDetail extends CatalogBook {
 
 export const CATALOG_CATEGORIES: ('All Books' | BookCategory)[] = [
   'All Books',
-  'Practical AI',
   'Systems',
   'Solo Business',
   'Money',
-  'AI Workflows',
 ];
 
 /**
@@ -76,7 +74,7 @@ export const CATALOG_CATEGORIES: ('All Books' | BookCategory)[] = [
  */
 export const FEATURED_BOOK: BookDetail = {
   id: 'answer-faster-stay-human',
-  category: 'Practical AI',
+  category: 'Systems',
   volume: 'Vol. 01',
   year: '2026',
   title: 'Answer Faster, Stay Human',
@@ -146,7 +144,7 @@ export const CATALOG_BOOKS: CatalogBook[] = [
   },
   {
     id: 'priced-to-be-chosen',
-    category: 'Practical AI',
+    category: 'Systems',
     title: 'Priced to Be Chosen',
     subtitle: 'Freelance pricing and Upwork proposals that earn a reply',
     priceAmount: 0,
@@ -186,7 +184,7 @@ export const CATALOG_BOOKS: CatalogBook[] = [
   },
   {
     id: 'prompt-to-profit',
-    category: 'AI Workflows',
+    category: 'Systems',
     title: 'Prompt to Profit',
     subtitle: 'Practical AI workflows that earn',
     priceAmount: 0,
@@ -212,7 +210,7 @@ export const CATALOG_BOOKS: CatalogBook[] = [
   },
   {
     id: 'the-automated-freelancer',
-    category: 'AI Workflows',
+    category: 'Systems',
     title: 'The Automated Freelancer',
     subtitle: 'Systems to scale your freelance practice',
     priceAmount: 0,

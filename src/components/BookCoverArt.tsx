@@ -23,7 +23,7 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({
   const widthClass = isHero
     ? 'w-[198px] sm:w-[228px] md:w-[224px] lg:w-[260px] xl:w-[286px]'
     : isCatalog
-      ? 'w-[116px] sm:w-[156px] md:w-[166px] lg:w-[176px] xl:w-[190px]'
+      ? 'w-[82%] max-w-[300px]'
       : 'w-[172px] sm:w-[192px]';
 
   const aspectClass = 'aspect-[0.72]';
@@ -48,12 +48,16 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({
       ? 'bg-[#163B33]'
       : 'bg-[#163B33]';
 
-  const spineWidth = isHero ? '26px' : isCatalog ? '14px' : '18px';
-  const pageWidth = isHero ? '20px' : isCatalog ? '12px' : '14px';
-  const topHeight = isHero ? '16px' : isCatalog ? '10px' : '12px';
+  const spineWidth = isHero ? '26px' : isCatalog ? '16px' : '18px';
+  const pageWidth = isHero ? '20px' : isCatalog ? '13px' : '14px';
+  const topHeight = isHero ? '16px' : isCatalog ? '11px' : '12px';
 
   return (
-    <div className={`book-stage relative z-20 inline-flex items-center justify-center ${className}`}>
+    <div
+      className={`book-stage relative z-20 inline-flex items-center justify-center ${
+        isCatalog ? 'w-full' : ''
+      } ${className}`}
+    >
       {/* Soft natural studio contact shadow */}
       <div
         aria-hidden="true"
